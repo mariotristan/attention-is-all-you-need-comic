@@ -9,13 +9,13 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 /* Plan: night-edition comic. Near-black page with magenta halftone dots, deep violet panels, black ink outlines and hard neon-magenta offset shadows. Bright yellow and cyan are saved for buttons and highlights. Single dark theme by choice. */
-:root{--bg:#14132A;--panel:#242148;--soft:#2F2B58;--text:#DEDAEA;--line:#000000;--shadow:#CC5A92;--dots:rgba(204,90,146,.10);--magenta:#CC5A92;--cyan:#69A8CF;--green:#58A982;--red:#CC6259;--yellow:#DDC070;--display:"Bangers","Impact","Arial Narrow",sans-serif;--body:"Comic Neue","Comic Sans MS","Trebuchet MS",sans-serif;color-scheme:dark}
+:root{--bg:#020A04;--panel:#07170C;--soft:#0C2616;--text:#BFFFCB;--line:#000000;--shadow:#0A7A2C;--dots:rgba(0,230,64,.09);--magenta:#00E640;--cyan:#2FD6C0;--green:#9BFFB0;--red:#FF4D4D;--yellow:#C6FF6B;--display:"Bangers","Impact","Arial Narrow",sans-serif;--body:"Share Tech Mono","Courier New",monospace;color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;font:700 17px/1.45 var(--body);color:var(--text);background:radial-gradient(circle,var(--dots) 1.5px,transparent 1.8px) 0 0/16px 16px,var(--bg)}
+body{margin:0;font:400 16px/1.45 var(--body);color:var(--text);background:radial-gradient(circle,var(--dots) 1.5px,transparent 1.8px) 0 0/16px 16px,var(--bg)}
 </style>
 <style>
 /* ---------- deck (one slide at a time) ---------- */
@@ -36,7 +36,7 @@ html,body{height:100%;overflow:hidden}
 @keyframes inBack{from{opacity:0;transform:translateX(-14vw) scale(.94) rotate(-1.2deg)}to{opacity:1;transform:none}}
 @keyframes outBack{from{opacity:1;transform:none}to{opacity:0;transform:translateX(14vw) scale(.94) rotate(1.2deg)}}
 .deckbar{position:fixed;left:0;right:0;bottom:0;height:60px;z-index:30;display:flex;align-items:center;justify-content:center;gap:16px;background:var(--panel);border-top:4px solid var(--magenta)}
-.deckbar button{font:400 24px var(--display);color:#14121F;background:var(--yellow);border:3px solid var(--line);border-radius:10px;padding:2px 20px;box-shadow:3px 3px 0 var(--shadow);cursor:pointer}
+.deckbar button{font:400 24px var(--display);color:#02100A;background:var(--yellow);border:3px solid var(--line);border-radius:10px;padding:2px 20px;box-shadow:3px 3px 0 var(--shadow);cursor:pointer}
 .deckbar button:hover:not(:disabled){transform:translate(-1px,-1px)}
 .deckbar button:disabled{opacity:.35;cursor:not-allowed}
 .deckbar .count{font:400 22px var(--display);letter-spacing:1px;min-width:90px;text-align:center}
@@ -51,34 +51,35 @@ html,body{height:100%;overflow:hidden}
 .top-in{flex:1;min-width:0;padding:8px 8px 8px 16px;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
 .lang{flex:none;display:flex;margin:0 16px 0 4px;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:var(--soft)}
 .lang button{font:400 17px var(--display);letter-spacing:.5px;color:var(--text);background:none;border:0;padding:3px 12px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--yellow);color:#14121F}
+.lang button[aria-pressed="true"]{background:var(--yellow);color:#02100A}
 .top-in::-webkit-scrollbar{display:none}
 .top b{font:400 22px var(--display);letter-spacing:1px;margin-right:8px;white-space:nowrap}
 .top a{font:400 17px var(--display);letter-spacing:.5px;color:var(--text);text-decoration:none;padding:3px 10px;border:3px solid transparent;border-radius:999px;white-space:nowrap}
-.top a:hover,.top a.on{border-color:var(--line);background:var(--yellow);color:#14121F}
+.top a:hover,.top a.on{border-color:var(--line);background:var(--yellow);color:#02100A}
 .bar{height:6px;background:var(--soft)}.bar i{display:block;height:100%;width:0;background:var(--magenta);transition:width .15s}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 :focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
-.char svg{display:block;width:100%;height:auto;filter:drop-shadow(2.5px 0 0 #E6E3EF) drop-shadow(-2.5px 0 0 #E6E3EF) drop-shadow(0 2.5px 0 #E6E3EF) drop-shadow(0 -2.5px 0 #E6E3EF)}
+.char svg{display:block;width:100%;height:auto;filter:drop-shadow(2.5px 0 0 #D8FFE2) drop-shadow(-2.5px 0 0 #D8FFE2) drop-shadow(0 2.5px 0 #D8FFE2) drop-shadow(0 -2.5px 0 #D8FFE2)}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.28;pointer-events:none}
 </style>
 <style>
 .hero{position:relative;padding:44px 0 36px;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
-.kick{display:inline-block;font:400 22px var(--display);letter-spacing:1px;background:var(--magenta);color:#E6E3EF;border:3px solid var(--line);padding:2px 14px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--shadow)}
-h1{margin:12px 0 8px;font:400 clamp(52px,10vw,112px)/.9 var(--display);letter-spacing:2px;color:#E6E3EF;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:6px 6px 0 var(--shadow);text-wrap:balance}
+.kick{display:inline-block;font:400 22px var(--display);letter-spacing:1px;background:var(--magenta);color:#D8FFE2;border:3px solid var(--line);padding:2px 14px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--shadow)}
+h1{margin:12px 0 8px;font:400 clamp(52px,10vw,112px)/.9 var(--display);letter-spacing:2px;color:#D8FFE2;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:6px 6px 0 var(--shadow);text-wrap:balance}
 h1 em{font-style:normal;color:var(--cyan)}
 .sub{font:400 clamp(22px,3.4vw,32px)/1.1 var(--display);letter-spacing:1px;margin:0 0 18px}
 .hero p.lead{max-width:46ch;margin:0 0 20px}
-.btn{font:400 21px var(--display);letter-spacing:1px;color:#14121F;background:var(--yellow);border:3px solid var(--line);border-radius:10px;padding:8px 18px;box-shadow:4px 4px 0 var(--shadow);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .08s,box-shadow .08s}
+.btn{font:400 21px var(--display);letter-spacing:1px;color:#02100A;background:var(--yellow);border:3px solid var(--line);border-radius:10px;padding:8px 18px;box-shadow:4px 4px 0 var(--shadow);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .08s,box-shadow .08s}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--shadow)}
 .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
-.btn.cy{background:var(--cyan)}.btn.mg{background:var(--magenta);color:#E6E3EF}.btn.sm{font-size:17px;padding:5px 12px}
-.btn[aria-pressed="true"]{background:var(--magenta);color:#E6E3EF;transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.cy{background:var(--cyan)}.btn.mg{background:var(--magenta);color:#D8FFE2}.btn.sm{font-size:17px;padding:5px 12px}
+.btn[aria-pressed="true"]{background:var(--magenta);color:#D8FFE2;transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .hero-art{position:relative;min-height:300px;display:flex;align-items:flex-end;justify-content:center;gap:0}
 .hero-art .sun{position:absolute;inset:0;margin:auto;width:min(340px,90%);aspect-ratio:1;z-index:0;animation:spin 40s linear infinite}
 .hero-art .char{position:relative;z-index:1;width:46%}
-.coin{position:absolute;z-index:1;width:42px;height:42px;border-radius:50%;background:var(--yellow);border:3px solid var(--line);display:grid;place-items:center;font:400 22px var(--display);color:#14121F;animation:floaty 5s ease-in-out infinite}
+.coin{position:absolute;z-index:1;width:42px;height:42px;border-radius:50%;background:var(--yellow);border:3px solid var(--line);display:grid;place-items:center;font:400 22px var(--display);color:#02100A;animation:floaty 5s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:240px}}
@@ -86,8 +87,8 @@ h1 em{font-style:normal;color:var(--cyan)}
 <style>
 .chap{padding:30px 0 16px}
 .ribbon{display:inline-flex;align-items:center;gap:12px;margin:0 0 6px}
-.ribbon .no{font:400 26px var(--display);background:var(--magenta);color:#E6E3EF;border:4px solid var(--line);padding:0 14px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--shadow)}
-h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;color:#E6E3EF;-webkit-text-stroke:2.5px var(--line);paint-order:stroke fill;text-shadow:4px 4px 0 var(--shadow);text-wrap:balance}
+.ribbon .no{font:400 26px var(--display);background:var(--magenta);color:#D8FFE2;border:4px solid var(--line);padding:0 14px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--shadow)}
+h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;color:#D8FFE2;-webkit-text-stroke:2.5px var(--line);paint-order:stroke fill;text-shadow:4px 4px 0 var(--shadow);text-wrap:balance}
 .chap>.wrap>p.intro{max-width:60ch;margin:6px 0 20px;font-size:19px}
 .strip{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
 .strip.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -97,7 +98,7 @@ h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;
 @keyframes pop{from{transform:scale(.94) rotate(-1deg)}to{transform:none}}
 .panel h3{margin:0 0 8px;font:400 28px/1 var(--display);letter-spacing:1px}
 .panel h3 small{font:700 15px var(--body);letter-spacing:0;opacity:.75;margin-left:6px}
-.cap{display:inline-block;background:var(--yellow);color:#14121F;border:3px solid var(--line);padding:3px 10px;font-weight:900;font-size:15px;margin:0 0 10px;box-shadow:3px 3px 0 var(--line)}
+.cap{display:inline-block;background:var(--yellow);color:#02100A;border:3px solid var(--line);padding:3px 10px;font-weight:900;font-size:15px;margin:0 0 10px;box-shadow:3px 3px 0 var(--line)}
 .panel p{margin:0 0 10px}
 @media(max-width:860px){.strip,.strip.c3{grid-template-columns:1fr}.panel.wide{grid-column:auto}}
 </style>
@@ -108,17 +109,18 @@ h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;
 .say .char{flex:0 0 96px;width:96px;animation:bob 3.2s ease-in-out infinite}
 .say.r .char{animation-delay:-1.4s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.bubble{position:relative;flex:1;min-width:0;background:#E6E3EF;color:#14121F;border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700}
-.bubble::before{content:"";position:absolute;bottom:14px;left:-13px;width:20px;height:20px;background:#E6E3EF;border-left:3px solid var(--line);border-bottom:3px solid var(--line);transform:rotate(45deg) skew(12deg,12deg)}
+.bubble{position:relative;flex:1;min-width:0;background:#D8FFE2;color:#02100A;border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700}
+.bubble::before{content:"";position:absolute;bottom:14px;left:-13px;width:20px;height:20px;background:#D8FFE2;border-left:3px solid var(--line);border-bottom:3px solid var(--line);transform:rotate(45deg) skew(12deg,12deg)}
 .say.r .bubble::before{left:auto;right:-13px;border:0;border-right:3px solid var(--line);border-top:3px solid var(--line);transform:rotate(45deg) skew(12deg,12deg)}
 .bubble.shout{border-radius:6px;background:var(--yellow);font:400 24px/1.1 var(--display);letter-spacing:1px}
 .bubble.shout::before{background:var(--yellow)}
 .bubble b{color:var(--magenta)}
-.bubble.shout b{color:#14121F;text-decoration:underline wavy var(--magenta)}
+.bubble.shout b{color:#02100A;text-decoration:underline wavy var(--magenta)}
 .pow{display:inline-block;width:130px;height:110px}
 .pow svg{width:100%;height:100%;overflow:visible}
 .sticker{position:absolute;right:-8px;top:-22px;transform:rotate(8deg);z-index:2;pointer-events:none}
 </style>
+<canvas id="rain" aria-hidden="true"></canvas>
 <header class="top" aria-label="Chapters">
   <div class="top-row">
   <div class="top-in"><b>ATTENTION!</b>
@@ -139,8 +141,8 @@ h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;
     </div>
     <div class="hero-art" aria-hidden="true">
       <svg class="sun" viewBox="0 0 200 200"><g id="sunburst"></g></svg>
-      <span class="char" data-who="mario" data-mood="shocked"></span>
-      <span class="char" data-who="owl" data-mood="calm"></span>
+      <span class="char" data-who="son" data-mood="shocked"></span>
+      <span class="char" data-who="dad" data-mood="calm"></span>
       <span class="coin" style="left:6%;top:10%;animation-delay:-1s">Q</span>
       <span class="coin" style="right:4%;top:22%;animation-delay:-2.5s">K</span>
       <span class="coin" style="left:38%;top:0;animation-delay:-3.5s;width:34px;height:34px;font-size:18px">V</span>
@@ -165,7 +167,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .svgbox text{font:700 12px var(--body);fill:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .chip{font:400 18px var(--display);letter-spacing:.5px;color:var(--text);background:var(--soft);border:3px solid var(--line);border-radius:999px;padding:3px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
-.chip[aria-pressed="true"]{background:var(--yellow);color:#14121F;transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.chip[aria-pressed="true"]{background:var(--yellow);color:#02100A;transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);margin-right:6px;vertical-align:-1px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:860px){.two{grid-template-columns:1fr}.mini{grid-template-columns:1fr}}
@@ -184,16 +186,16 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 </style>
 <section class="chap" id="c1"><div class="wrap">
   <div class="ribbon"><span class="no" data-es="CAP 1">CH 1</span><h2 data-es="El problema: leer una palabra a la vez">The problem: reading one word at a time</h2></div>
-  <p class="intro" data-es="Conoce a Mario, que quiere entender cómo traducen las máquinas, y al Profesor Softmax, un búho que leyó el artículo el día que salió, en junio de 2017.">Meet Mario, who wants to understand how machines translate, and Professor Softmax, an owl who read the paper on release day in June 2017.</p>
+  <p class="intro" data-es="Conoce a Leo, que quiere entender cómo traducen las máquinas, y a su papá, el Profesor Softmax, que leyó el artículo la semana que salió, en junio de 2017.">Meet Leo, who wants to understand how machines translate, and his dad, Professor Softmax, who read the paper the week it came out in June 2017.</p>
   <div class="strip">
     <article class="panel">
-      <div class="say"><span class="char" data-who="mario" data-mood="worried"></span><div class="bubble" data-es="Antes de 2017, ¿cómo traducían una oración las computadoras?">Before 2017, how did computers translate a sentence?</div></div>
-      <div class="say r"><span class="char" data-who="owl" data-mood="calm"></span><div class="bubble" data-es="Con <b>redes recurrentes</b> (RNN, LSTM, GRU). Leen <b>una palabra a la vez</b> y le pasan una memoria, el estado oculto, al siguiente paso.">With <b>recurrent networks</b> (RNN, LSTM, GRU). They read <b>one word at a time</b> and pass a memory, the hidden state, to the next step.</div></div>
+      <div class="say"><span class="char" data-who="son" data-mood="worried"></span><div class="bubble" data-es="Antes de 2017, ¿cómo traducían una oración las computadoras?">Before 2017, how did computers translate a sentence?</div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="calm"></span><div class="bubble" data-es="Con <b>redes recurrentes</b> (RNN, LSTM, GRU). Leen <b>una palabra a la vez</b> y le pasan una memoria, el estado oculto, al siguiente paso.">With <b>recurrent networks</b> (RNN, LSTM, GRU). They read <b>one word at a time</b> and pass a memory, the hidden state, to the next step.</div></div>
     </article>
     <article class="panel">
       <span class="cap" data-es="LOS DOS PROBLEMAS">THE TWO PAINS</span>
-      <div class="say"><span class="char" data-who="mario" data-mood="shocked"></span><div class="bubble shout" data-es="¿¡El paso 50 tiene que esperar al paso 49!?">Step 50 must wait for step 49?!</div></div>
-      <div class="say r"><span class="char" data-who="owl" data-mood="alarm"></span><div class="bubble" data-es="Sí: <b>nada de paralelismo</b> dentro de una oración. Y la primera palabra tiene que sobrevivir 49 traspasos, así que <b>los vínculos a larga distancia se desvanecen</b>.">Yes: <b>no parallelism</b> inside a sentence. And the first word has to survive 49 hand-offs, so <b>long-range links fade</b>.</div></div>
+      <div class="say"><span class="char" data-who="son" data-mood="shocked"></span><div class="bubble shout" data-es="¿¡El paso 50 tiene que esperar al paso 49!?">Step 50 must wait for step 49?!</div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="alarm"></span><div class="bubble" data-es="Sí: <b>nada de paralelismo</b> dentro de una oración. Y la primera palabra tiene que sobrevivir 49 traspasos, así que <b>los vínculos a larga distancia se desvanecen</b>.">Yes: <b>no parallelism</b> inside a sentence. And the first word has to survive 49 hand-offs, so <b>long-range links fade</b>.</div></div>
     </article>
     <article class="panel wide">
       <h3 data-es="PRUÉBALO: CADENA vs TODO A LA VEZ">TRY IT: CHAIN vs ALL-AT-ONCE</h3>
@@ -207,8 +209,8 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       </div>
     </article>
     <article class="panel wide">
-      <div class="say"><span class="char" data-who="mario" data-mood="happy"></span><div class="bubble" data-es="¿Entonces la idea del artículo es tirar la cadena?">So the paper's idea is to throw the chain away?</div></div>
-      <div class="say r"><span class="char" data-who="owl" data-mood="proud"></span><div class="bubble" data-es="Exacto. La atención ya existía como complemento de las RNN (Bahdanau et al., 2014). Vaswani et al. preguntaron: ¿y si la atención es <b>toda</b> la máquina? Lo llamaron <b>Transformer</b>: sin recurrencia, sin convoluciones.">Exactly. Attention already existed as an add-on to RNNs (Bahdanau et al., 2014). Vaswani et al. asked: what if attention is the <b>whole</b> machine? They called it the <b>Transformer</b>: no recurrence, no convolutions.</div></div>
+      <div class="say"><span class="char" data-who="son" data-mood="happy"></span><div class="bubble" data-es="¿Entonces la idea del artículo es tirar la cadena?">So the paper's idea is to throw the chain away?</div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble" data-es="Exacto. La atención ya existía como complemento de las RNN (Bahdanau et al., 2014). Vaswani et al. preguntaron: ¿y si la atención es <b>toda</b> la máquina? Lo llamaron <b>Transformer</b>: sin recurrencia, sin convoluciones.">Exactly. Attention already existed as an add-on to RNNs (Bahdanau et al., 2014). Vaswani et al. asked: what if attention is the <b>whole</b> machine? They called it the <b>Transformer</b>: no recurrence, no convolutions.</div></div>
     </article>
   </div>
 </div></section>
@@ -221,7 +223,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .tk .barv i{display:block;width:100%;background:var(--magenta);border:3px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;transition:height .25s;min-height:2px}
 .tk .pc{font:700 13px var(--body);min-height:16px}
 .tk button{font:700 17px var(--body);color:var(--text);background:var(--soft);border:3px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer;transition:background .2s}
-.tk button.sel{background:var(--yellow);color:#14121F;outline:3px solid var(--cyan)}
+.tk button.sel{background:var(--yellow);color:#02100A;outline:3px solid var(--cyan)}
 .qkv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .qkv .box b.l{font:400 40px/1 var(--display);display:block}
 @media(max-width:700px){.qkv{grid-template-columns:1fr}}
@@ -247,11 +249,11 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       </div>
       <p style="margin:8px 0 0;font-size:15px" data-es="Toca una palabra para ver a dónde manda su atención. Empieza con <b>it</b>.">Tap a word to see where it sends its attention. Start with <b>it</b>.</p>
       <div class="toks" id="toks" role="group" aria-label="Sentence words"></div>
-      <div class="say r"><span class="char" data-who="owl" data-mood="calm"></span><div class="bubble" id="att-say"></div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="calm"></span><div class="bubble" id="att-say"></div></div>
     </article>
     <article class="panel wide">
-      <div class="say"><span class="char" data-who="mario" data-mood="happy"></span><div class="bubble shout" data-es="¡Cambia una palabra y 'it' apunta a otra cosa!">Change one word and 'it' points somewhere else!</div></div>
-      <div class="say r"><span class="char" data-who="owl" data-mood="proud"></span><div class="bubble" data-es="Por eso la atención es tan útil: el vínculo entre <b>it</b> y aquello a lo que se refiere se hace en <b>un solo salto</b>, sin importar qué tan lejos estén.">That is why attention is so useful: the link between <b>it</b> and the thing it refers to is made in <b>one hop</b>, however far apart they sit.</div></div>
+      <div class="say"><span class="char" data-who="son" data-mood="happy"></span><div class="bubble shout" data-es="¡Cambia una palabra y 'it' apunta a otra cosa!">Change one word and 'it' points somewhere else!</div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble" data-es="Por eso la atención es tan útil: el vínculo entre <b>it</b> y aquello a lo que se refiere se hace en <b>un solo salto</b>, sin importar qué tan lejos estén.">That is why attention is so useful: the link between <b>it</b> and the thing it refers to is made in <b>one hop</b>, however far apart they sit.</div></div>
     </article>
   </div>
 </div></section>
@@ -291,7 +293,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
         </div>
         <div id="sc-bars"></div>
       </div>
-      <div class="say r" style="margin-top:12px"><span class="char" data-who="owl" data-mood="alarm"></span><div class="bubble" data-es="Si las partes de q y k tienen varianza 1, q·k tiene varianza <b>d_k</b>. Dividir entre √d_k la devuelve a 1. El artículo señala que sin escalar, la atención de producto punto pierde frente a la aditiva cuando d_k es grande.">If q and k have unit-variance parts, q·k has variance <b>d_k</b>. Dividing by √d_k puts it back at 1. The paper notes that without scaling, dot-product attention loses to additive attention when d_k is large.</div></div>
+      <div class="say r" style="margin-top:12px"><span class="char" data-who="dad" data-mood="alarm"></span><div class="bubble" data-es="Si las partes de q y k tienen varianza 1, q·k tiene varianza <b>d_k</b>. Dividir entre √d_k la devuelve a 1. El artículo señala que sin escalar, la atención de producto punto pierde frente a la aditiva cuando d_k es grande.">If q and k have unit-variance parts, q·k has variance <b>d_k</b>. Dividing by √d_k puts it back at 1. The paper notes that without scaling, dot-product attention loses to additive attention when d_k is large.</div></div>
     </article>
   </div>
 </div></section>
@@ -316,8 +318,8 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       </div>
     </article>
     <article class="panel wide">
-      <div class="say"><span class="char" data-who="mario" data-mood="shocked"></span><div class="bubble" data-es="¡Ocho cabezas suena caro!">Eight heads sounds expensive!</div></div>
-      <div class="say r"><span class="char" data-who="owl" data-mood="proud"></span><div class="bubble" data-es="No tanto: cada cabeza es más pequeña (64 en vez de 512), así que el costo total es <b>casi igual al de una sola cabeza grande</b>, pero el modelo puede fijarse en cosas distintas en subespacios distintos.">Not really: each head is smaller (64 instead of 512), so the total cost is <b>about the same as one big head</b>, but the model can look at different things in different subspaces.</div></div>
+      <div class="say"><span class="char" data-who="son" data-mood="shocked"></span><div class="bubble" data-es="¡Ocho cabezas suena caro!">Eight heads sounds expensive!</div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble" data-es="No tanto: cada cabeza es más pequeña (64 en vez de 512), así que el costo total es <b>casi igual al de una sola cabeza grande</b>, pero el modelo puede fijarse en cosas distintas en subespacios distintos.">Not really: each head is smaller (64 instead of 512), so the total cost is <b>about the same as one big head</b>, but the model can look at different things in different subspaces.</div></div>
     </article>
   </div>
 </div></section>
@@ -337,7 +339,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       <svg class="svgbox" id="pe-sim" viewBox="0 0 640 120" role="img" aria-label="Similarity to other positions"></svg>
     </article>
     <article class="panel wide">
-      <div class="say r"><span class="char" data-who="owl" data-mood="calm"></span><div class="bubble" data-es="Las dimensiones bajas cambian rápido (ondas cortas) y las altas despacio (hasta 10000·2π). Juntas funcionan como las manecillas de un reloj. El artículo también probó embeddings de posición <b>aprendidos</b> y obtuvo resultados casi idénticos, pero eligió senos esperando manejar <b>oraciones más largas</b> que las vistas en el entrenamiento.">Low dimensions flip fast (short waves), high ones flip slowly (up to 10000·2π). Together they act like the hands of a clock. The paper also tried <b>learned</b> position embeddings and got nearly identical results, but picked sines hoping to handle <b>longer sentences</b> than seen in training.</div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="calm"></span><div class="bubble" data-es="Las dimensiones bajas cambian rápido (ondas cortas) y las altas despacio (hasta 10000·2π). Juntas funcionan como las manecillas de un reloj. El artículo también probó embeddings de posición <b>aprendidos</b> y obtuvo resultados casi idénticos, pero eligió senos esperando manejar <b>oraciones más largas</b> que las vistas en el entrenamiento.">Low dimensions flip fast (short waves), high ones flip slowly (up to 10000·2π). Together they act like the hands of a clock. The paper also tried <b>learned</b> position embeddings and got nearly identical results, but picked sines hoping to handle <b>longer sentences</b> than seen in training.</div></div>
     </article>
   </div>
 </div></section>
@@ -348,12 +350,12 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .mach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
 .stack{position:relative;border:4px dashed var(--line);border-radius:12px;padding:30px 10px 10px;display:flex;flex-direction:column-reverse;gap:8px;background:rgba(0,0,0,.12)}
 .stack>h4{position:absolute;top:4px;left:10px;margin:0;font:400 20px var(--display);letter-spacing:1px}
-.stack .x6{position:absolute;top:4px;right:10px;font:400 18px var(--display);background:var(--yellow);color:#14121F;border:3px solid var(--line);border-radius:999px;padding:0 10px}
-.blk{font:400 17px/1.1 var(--display);letter-spacing:.5px;text-align:center;color:#14121F;border:3px solid var(--line);border-radius:8px;padding:10px 6px;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:transform .1s,outline .1s}
+.stack .x6{position:absolute;top:4px;right:10px;font:400 18px var(--display);background:var(--yellow);color:#02100A;border:3px solid var(--line);border-radius:999px;padding:0 10px}
+.blk{font:400 17px/1.1 var(--display);letter-spacing:.5px;text-align:center;color:#02100A;border:3px solid var(--line);border-radius:8px;padding:10px 6px;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:transform .1s,outline .1s}
 .blk small{display:block;font:700 12px var(--body);letter-spacing:0;margin-top:2px}
 .blk:hover{transform:translate(-1px,-1px)}
 .blk.on{outline:5px solid var(--yellow);outline-offset:2px;transform:scale(1.03)}
-.b-emb{background:#A9C4D8}.b-att{background:var(--magenta);color:#E6E3EF}.b-mask{background:#B04A7E;color:#E6E3EF}.b-ff{background:var(--cyan)}.b-out{background:var(--green)}.b-cross{background:var(--yellow)}
+.b-emb{background:#8FD9A8}.b-att{background:var(--magenta);color:#D8FFE2}.b-mask{background:#00A32C;color:#D8FFE2}.b-ff{background:var(--cyan)}.b-out{background:var(--green)}.b-cross{background:var(--yellow)}
 .mach-out{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kvarrow{grid-column:1/-1;text-align:center;font:400 18px var(--display);letter-spacing:1px;color:var(--yellow)}
 @media(max-width:620px){.mach{grid-template-columns:1fr}.mach-out{grid-template-columns:1fr}}
@@ -370,11 +372,11 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
         <span class="count" id="m-count" style="font:400 22px var(--display)">1 / 9</span>
         <button class="btn sm mg" id="m-next" data-es="SIGUIENTE ▶">NEXT ▶</button>
       </div>
-      <div class="say r" style="margin-top:12px"><span class="char" data-who="owl" data-mood="calm"></span><div class="bubble" id="m-say" aria-live="polite"></div></div>
+      <div class="say r" style="margin-top:12px"><span class="char" data-who="dad" data-mood="calm"></span><div class="bubble" id="m-say" aria-live="polite"></div></div>
     </article>
     <article class="panel wide">
-      <div class="say"><span class="char" data-who="mario" data-mood="happy"></span><div class="bubble" data-es="¿Qué son los bloques 'Add &amp; Norm'?">What are the 'Add &amp; Norm' bits?</div></div>
-      <div class="say r"><span class="char" data-who="owl" data-mood="proud"></span><div class="bubble" data-es="Una <b>conexión residual</b> (se suma la entrada de vuelta, para que la información y los gradientes fluyan fácil) seguida de <b>normalización de capa</b>: <i>LayerNorm(x + Sublayer(x))</i>. Toda subcapa del artículo produce tamaño 512 para que esta suma funcione.">A <b>residual connection</b> (add the input back, so information and gradients flow easily) followed by <b>layer normalization</b>: <i>LayerNorm(x + Sublayer(x))</i>. Every sublayer in the paper outputs size 512 so this adding works.</div></div>
+      <div class="say"><span class="char" data-who="son" data-mood="happy"></span><div class="bubble" data-es="¿Qué son los bloques 'Add &amp; Norm'?">What are the 'Add &amp; Norm' bits?</div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble" data-es="Una <b>conexión residual</b> (se suma la entrada de vuelta, para que la información y los gradientes fluyan fácil) seguida de <b>normalización de capa</b>: <i>LayerNorm(x + Sublayer(x))</i>. Toda subcapa del artículo produce tamaño 512 para que esta suma funcione.">A <b>residual connection</b> (add the input back, so information and gradients flow easily) followed by <b>layer normalization</b>: <i>LayerNorm(x + Sublayer(x))</i>. Every sublayer in the paper outputs size 512 so this adding works.</div></div>
     </article>
   </div>
 </div></section>
@@ -383,7 +385,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 <style>
 .mgrid{display:grid;gap:4px;margin:10px 0;max-width:420px}
 .mc{aspect-ratio:1;border:3px solid var(--line);border-radius:6px;display:grid;place-items:center;font:400 18px var(--display);transition:background .2s}
-.mc.ok{background:var(--green);color:#14121F}
+.mc.ok{background:var(--green);color:#02100A}
 .mc.no{background:var(--bg);color:var(--red)}
 .mc.q{outline:4px solid var(--yellow);outline-offset:1px}
 .mc.hd{background:none;border:0;font:700 13px var(--body);aspect-ratio:auto;padding:2px;color:var(--text);overflow-wrap:anywhere}
@@ -408,8 +410,8 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       </div>
     </article>
     <article class="panel wide">
-      <div class="say"><span class="char" data-who="mario" data-mood="worried"></span><div class="bubble" data-es="Pero ¿por qué el entrenamiento necesita máscara? La traducción completa está ahí mismo.">But why does training need a mask? The full translation is right there.</div></div>
-      <div class="say r"><span class="char" data-who="owl" data-mood="alarm"></span><div class="bubble" data-es="Porque al usarlo de verdad <b>no</b> está ahí. El Transformer entrena todas las posiciones en paralelo, así que ocultamos el futuro con puntajes de <b>−∞</b> antes del softmax (se vuelven 0%). Además, las salidas del decodificador se <b>desplazan una posición a la derecha</b>, de modo que la posición <i>i</i> predice la palabra <i>i</i> usando solo palabras anteriores a <i>i</i>.">Because at test time it is <b>not</b> there. The Transformer trains all positions in parallel, so we hide the future with <b>−∞</b> scores before softmax (they become 0%). The decoder's outputs are also <b>shifted right by one</b>, so position <i>i</i> predicts word <i>i</i> from words before <i>i</i> only.</div></div>
+      <div class="say"><span class="char" data-who="son" data-mood="worried"></span><div class="bubble" data-es="Pero ¿por qué el entrenamiento necesita máscara? La traducción completa está ahí mismo.">But why does training need a mask? The full translation is right there.</div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="alarm"></span><div class="bubble" data-es="Porque al usarlo de verdad <b>no</b> está ahí. El Transformer entrena todas las posiciones en paralelo, así que ocultamos el futuro con puntajes de <b>−∞</b> antes del softmax (se vuelven 0%). Además, las salidas del decodificador se <b>desplazan una posición a la derecha</b>, de modo que la posición <i>i</i> predice la palabra <i>i</i> usando solo palabras anteriores a <i>i</i>.">Because at test time it is <b>not</b> there. The Transformer trains all positions in parallel, so we hide the future with <b>−∞</b> scores before softmax (they become 0%). The decoder's outputs are also <b>shifted right by one</b>, so position <i>i</i> predicts word <i>i</i> from words before <i>i</i> only.</div></div>
     </article>
   </div>
 </div></section>
@@ -441,7 +443,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       </table>
     </article>
     <article class="panel wide">
-      <div class="say r"><span class="char" data-who="owl" data-mood="calm"></span><div class="bubble" data-es="La autoatención es más barata que la recurrencia siempre que <b>n &lt; d</b>, lo habitual en oraciones (n suele ser de 20 a 100, d es 512). Además es <b>totalmente paralela</b>. La trampa: el término n² duele con entradas muy largas. El artículo sugiere mirar solo una ventana cercana en esos casos.">Self-attention is cheaper than recurrence whenever <b>n &lt; d</b>, which is usual for sentences (n is often 20 to 100, d is 512). It is also <b>fully parallel</b>. The catch: the n² term hurts for very long inputs. The paper suggests looking only at a nearby window for those cases.</div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="calm"></span><div class="bubble" data-es="La autoatención es más barata que la recurrencia siempre que <b>n &lt; d</b>, lo habitual en oraciones (n suele ser de 20 a 100, d es 512). Además es <b>totalmente paralela</b>. La trampa: el término n² duele con entradas muy largas. El artículo sugiere mirar solo una ventana cercana en esos casos.">Self-attention is cheaper than recurrence whenever <b>n &lt; d</b>, which is usual for sentences (n is often 20 to 100, d is 512). It is also <b>fully parallel</b>. The catch: the n² term hurts for very long inputs. The paper suggests looking only at a nearby window for those cases.</div></div>
     </article>
   </div>
 </div></section>
@@ -486,8 +488,8 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       <div class="note" id="lr-msg" aria-live="polite"></div>
     </article>
     <article class="panel wide">
-      <div class="say"><span class="char" data-who="mario" data-mood="rich"></span><div class="bubble shout" data-es="¡28.4 BLEU y una fracción del costo de entrenamiento!">28.4 BLEU and a fraction of the training cost!</div></div>
-      <div class="say r"><span class="char" data-who="owl" data-mood="proud"></span><div class="bubble" data-es="El modelo grande marcó un nuevo récord en inglés→alemán, superando resultados previos <b>incluidos los ensambles</b> por más de 2 BLEU. En inglés→francés llegó a 41.8 (Tabla 2 y resumen; el texto de la sección 6.1 dice 41.0) tras 3.5 días con 8 GPU. También generalizó al análisis sintáctico del inglés, así que no era solo un truco de traducción.">The big model set a new best on English→German, beating earlier results <b>including ensembles</b> by over 2 BLEU. On English→French it reached 41.8 (Table 2 and abstract; Section 6.1 text says 41.0) after 3.5 days on 8 GPUs. It also generalized to English constituency parsing, so it was not just a translation trick.</div></div>
+      <div class="say"><span class="char" data-who="son" data-mood="rich"></span><div class="bubble shout" data-es="¡28.4 BLEU y una fracción del costo de entrenamiento!">28.4 BLEU and a fraction of the training cost!</div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble" data-es="El modelo grande marcó un nuevo récord en inglés→alemán, superando resultados previos <b>incluidos los ensambles</b> por más de 2 BLEU. En inglés→francés llegó a 41.8 (Tabla 2 y resumen; el texto de la sección 6.1 dice 41.0) tras 3.5 días con 8 GPU. También generalizó al análisis sintáctico del inglés, así que no era solo un truco de traducción.">The big model set a new best on English→German, beating earlier results <b>including ensembles</b> by over 2 BLEU. On English→French it reached 41.8 (Table 2 and abstract; Section 6.1 text says 41.0) after 3.5 days on 8 GPUs. It also generalized to English constituency parsing, so it was not just a translation trick.</div></div>
     </article>
   </div>
 </div></section>
@@ -503,11 +505,11 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
   <div class="strip">
     <article class="panel wide">
       <div class="tl" id="tl" role="group" aria-label="Timeline"></div>
-      <div class="say r"><span class="char" data-who="owl" data-mood="proud"></span><div class="bubble" id="tl-say" aria-live="polite"></div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble" id="tl-say" aria-live="polite"></div></div>
     </article>
     <article class="panel">
-      <div class="say"><span class="char" data-who="mario" data-mood="shocked"></span><div class="bubble" data-es="¿Entonces la atención de verdad es todo lo que necesitas?">So attention really is all you need?</div></div>
-      <div class="say r"><span class="char" data-who="owl" data-mood="calm"></span><div class="bubble" data-es="Un título pegajoso, no literal. El Transformer también necesita embeddings, capas feed-forward, conexiones residuales, normalización y muchísimos datos. La atención es la <b>estrella</b>, no todo el elenco.">A catchy title, not a literal one. The Transformer also needs embeddings, feed-forward layers, residual connections, normalization and a lot of data. Attention is the <b>star</b>, not the whole cast.</div></div>
+      <div class="say"><span class="char" data-who="son" data-mood="shocked"></span><div class="bubble" data-es="¿Entonces la atención de verdad es todo lo que necesitas?">So attention really is all you need?</div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="calm"></span><div class="bubble" data-es="Un título pegajoso, no literal. El Transformer también necesita embeddings, capas feed-forward, conexiones residuales, normalización y muchísimos datos. La atención es la <b>estrella</b>, no todo el elenco.">A catchy title, not a literal one. The Transformer also needs embeddings, feed-forward layers, residual connections, normalization and a lot of data. Attention is the <b>star</b>, not the whole cast.</div></div>
     </article>
     <article class="panel">
       <span class="cap" data-es="DATO CURIOSO">FUN FACT</span>
@@ -521,13 +523,13 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .opts{display:grid;gap:10px;margin:12px 0}
 .opt{font:700 18px var(--body);text-align:left;background:var(--soft);color:var(--text);border:3px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow);transition:transform .08s}
 .opt:hover:not(:disabled){transform:translate(-1px,-1px)}
-.opt.right{background:var(--green);color:#14121F;animation:hop .4s}
-.opt.wrong{background:var(--red);color:#E6E3EF;animation:shake .4s}
+.opt.right{background:var(--green);color:#02100A;animation:hop .4s}
+.opt.wrong{background:var(--red);color:#D8FFE2;animation:shake .4s}
 @keyframes hop{50%{transform:translateY(-8px) scale(1.03)}}
 @keyframes shake{0%,100%{transform:none}20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-2px)}}
 .qn{font:400 20px var(--display);letter-spacing:1px;color:var(--magenta)}
 .qq{font:400 30px/1.1 var(--display);letter-spacing:.5px;margin:4px 0}
-#score{font:400 88px/1 var(--display);color:#E6E3EF;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:5px 5px 0 var(--shadow);text-align:center}
+#score{font:400 88px/1 var(--display);color:#D8FFE2;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:5px 5px 0 var(--shadow);text-align:center}
 .confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:50;pointer-events:none;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
 </style>
@@ -536,7 +538,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
   <p class="intro" data-es="Ocho preguntas. El Profesor Softmax te está viendo.">Eight questions. Professor Softmax is watching.</p>
   <div class="strip">
     <article class="panel wide">
-      <div class="say"><span class="char" id="q-owl" data-who="owl" data-mood="calm"></span><div style="flex:1;min-width:0"><div id="quiz"></div></div></div>
+      <div class="say"><span class="char" id="q-owl" data-who="dad" data-mood="calm"></span><div style="flex:1;min-width:0"><div id="quiz"></div></div></div>
     </article>
   </div>
 </div></section>
@@ -588,46 +590,43 @@ footer a{color:var(--cyan)}
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var INK="#14121F";
-function mario(m){
-  var f='<ellipse cx="60" cy="138" rx="40" ry="5" fill="rgba(0,0,0,.18)"/>'+
-  '<path d="M20 140 Q20 102 60 98 Q100 102 100 140Z" fill="#2A2933" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/><path d="M34 140 Q36 124 60 124 Q84 124 86 140" fill="none" stroke="#4A4958" stroke-width="3" stroke-linecap="round"/><path d="M52 102 L50 120 M68 102 L70 120" stroke="#E6E3EF" stroke-width="3" stroke-linecap="round"/>'+
-  '<ellipse cx="60" cy="64" rx="43" ry="42" fill="#2A2933" stroke="'+INK+'" stroke-width="4"/>'+
-  '<circle cx="60" cy="64" r="32" fill="#F4C28B" stroke="'+INK+'" stroke-width="4"/>'+
-  '<path d="M30 70 Q28 102 60 105 Q92 102 90 70 Q86 77 78 75 Q60 70 42 75 Q34 77 30 70Z" fill="#4A3426" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
-  '<path d="M26 62 Q24 26 60 24 Q96 26 94 62 Q90 40 60 38 Q30 40 26 62Z" fill="#2A2933" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+function son(m){
+  var f='<ellipse cx="60" cy="138" rx="40" ry="5" fill="rgba(0,0,0,.35)"/>'+
+  '<path d="M22 140 Q22 104 60 100 Q98 104 98 140Z" fill="#0F3D22" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/>'+
+  '<path d="M44 102 Q60 118 76 102" fill="#0A2A18" stroke="'+INK+'" stroke-width="3"/><path d="M52 108 L50 126 M68 108 L70 126" stroke="#9CFFB5" stroke-width="3" stroke-linecap="round"/>'+
+  '<circle cx="60" cy="66" r="31" fill="#F1C49A" stroke="'+INK+'" stroke-width="4"/>'+
+  '<path d="M27 62 L30 34 L42 44 L50 26 L60 42 L72 26 L78 44 L90 34 L93 62 Q88 46 60 44 Q32 46 27 62Z" fill="#3A2A1E" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<circle cx="31" cy="70" r="4" fill="#E8AE80" stroke="'+INK+'" stroke-width="2"/><circle cx="89" cy="70" r="4" fill="#E8AE80" stroke="'+INK+'" stroke-width="2"/>';
   var face={
-   happy:'<circle cx="47" cy="63" r="4.5" fill="'+INK+'"/><circle cx="73" cy="63" r="4.5" fill="'+INK+'"/><path d="M45 77 Q60 92 75 77Z" fill="#E6E3EF" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>',
-   rich:'<circle cx="46" cy="62" r="9" fill="#58A982" stroke="'+INK+'" stroke-width="3"/><circle cx="74" cy="62" r="9" fill="#58A982" stroke="'+INK+'" stroke-width="3"/><text x="46" y="67" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="14" fill="#E6E3EF">$</text><text x="74" y="67" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="14" fill="#E6E3EF">$</text><path d="M42 76 Q60 96 78 76Z" fill="#E6E3EF" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>',
-   worried:'<circle cx="47" cy="64" r="4.5" fill="'+INK+'"/><circle cx="73" cy="64" r="4.5" fill="'+INK+'"/><path d="M38 52 L53 57 M82 52 L67 57" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><path d="M47 83 Q53 76 60 83 T73 83" fill="none" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><path d="M92 46 Q98 56 92 60 Q86 56 92 46Z" fill="#69A8CF" stroke="'+INK+'" stroke-width="2.5"/>',
-   shocked:'<circle cx="47" cy="62" r="9" fill="#E6E3EF" stroke="'+INK+'" stroke-width="3"/><circle cx="73" cy="62" r="9" fill="#E6E3EF" stroke="'+INK+'" stroke-width="3"/><circle cx="47" cy="62" r="2.5" fill="'+INK+'"/><circle cx="73" cy="62" r="2.5" fill="'+INK+'"/><path d="M36 46 L54 50 M84 46 L66 50" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="84" rx="7" ry="9" fill="'+INK+'"/>',
-   dead:'<path d="M40 56 L54 70 M54 56 L40 70 M66 56 L80 70 M80 56 L66 70" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M46 80 H74" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M62 80 Q62 94 70 90 Q72 82 70 80Z" fill="#CC5A92" stroke="'+INK+'" stroke-width="2.5"/>'
+   happy:'<circle cx="47" cy="65" r="4.5" fill="'+INK+'"/><circle cx="73" cy="65" r="4.5" fill="'+INK+'"/><path d="M45 79 Q60 94 75 79Z" fill="#E6FFEE" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="76" r="4" fill="#F29A8A" opacity=".6"/><circle cx="80" cy="76" r="4" fill="#F29A8A" opacity=".6"/>',
+   rich:'<circle cx="46" cy="64" r="9" fill="#00C853" stroke="'+INK+'" stroke-width="3"/><circle cx="74" cy="64" r="9" fill="#00C853" stroke="'+INK+'" stroke-width="3"/><text x="46" y="69" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="14" fill="#E6FFEE">$</text><text x="74" y="69" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="14" fill="#E6FFEE">$</text><path d="M42 78 Q60 98 78 78Z" fill="#E6FFEE" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>',
+   worried:'<circle cx="47" cy="66" r="4.5" fill="'+INK+'"/><circle cx="73" cy="66" r="4.5" fill="'+INK+'"/><path d="M38 54 L53 59 M82 54 L67 59" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><path d="M47 85 Q53 78 60 85 T73 85" fill="none" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><path d="M92 48 Q98 58 92 62 Q86 58 92 48Z" fill="#5CE1E6" stroke="'+INK+'" stroke-width="2.5"/>',
+   shocked:'<circle cx="47" cy="64" r="9" fill="#E6FFEE" stroke="'+INK+'" stroke-width="3"/><circle cx="73" cy="64" r="9" fill="#E6FFEE" stroke="'+INK+'" stroke-width="3"/><circle cx="47" cy="64" r="2.5" fill="'+INK+'"/><circle cx="73" cy="64" r="2.5" fill="'+INK+'"/><path d="M36 48 L54 52 M84 48 L66 52" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="86" rx="7" ry="9" fill="'+INK+'"/>',
+   dead:'<path d="M40 58 L54 72 M54 58 L40 72 M66 58 L80 72 M80 58 L66 72" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M46 82 H74" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M62 82 Q62 96 70 92 Q72 84 70 82Z" fill="#00FF41" stroke="'+INK+'" stroke-width="2.5"/>'
   };
   return '<svg viewBox="0 0 120 145" aria-hidden="true" focusable="false">'+f+(face[m]||face.happy)+'</svg>';
 }
-function owl(m){
-  var eyes={
-   calm:'<circle cx="46" cy="64" r="14" fill="#E6E3EF" stroke="'+INK+'" stroke-width="4.5"/><circle cx="76" cy="64" r="14" fill="#E6E3EF" stroke="'+INK+'" stroke-width="4.5"/><circle cx="48" cy="65" r="5.5" fill="'+INK+'"/><circle cx="74" cy="65" r="5.5" fill="'+INK+'"/>',
-   proud:'<circle cx="46" cy="64" r="14" fill="#E6E3EF" stroke="'+INK+'" stroke-width="4.5"/><circle cx="76" cy="64" r="14" fill="#E6E3EF" stroke="'+INK+'" stroke-width="4.5"/><path d="M38 66 Q46 56 54 66 M68 66 Q76 56 84 66" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>',
-   alarm:'<circle cx="46" cy="64" r="15" fill="#E6E3EF" stroke="'+INK+'" stroke-width="4.5"/><circle cx="76" cy="64" r="15" fill="#E6E3EF" stroke="'+INK+'" stroke-width="4.5"/><circle cx="46" cy="64" r="2.5" fill="'+INK+'"/><circle cx="76" cy="64" r="2.5" fill="'+INK+'"/><path d="M32 42 L54 48 M90 42 L68 48" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>'
+function dad(m){
+  var f='<ellipse cx="60" cy="139" rx="42" ry="5" fill="rgba(0,0,0,.35)"/>'+
+  '<path d="M12 142 Q12 102 60 98 Q108 102 108 142Z" fill="#0B0F0C" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/>'+
+  '<path d="M46 99 L60 128 L74 99Z" fill="#E6FFEE" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<path d="M56 106 L64 106 L66 134 L60 142 L54 134Z" fill="#00C853" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<path d="M46 99 L36 106 L50 124Z M74 99 L84 106 L70 124Z" fill="#141A16" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<rect x="52" y="88" width="16" height="14" fill="#E0B088" stroke="'+INK+'" stroke-width="3"/>'+
+  '<ellipse cx="60" cy="62" rx="33" ry="35" fill="#E8B88E" stroke="'+INK+'" stroke-width="4"/>'+
+  '<path d="M26 56 Q24 24 60 22 Q96 24 94 56 Q90 38 60 36 Q30 38 26 56Z" fill="#1E1A18" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<path d="M30 72 Q32 96 60 98 Q88 96 90 72 Q84 82 60 80 Q36 82 30 72Z" fill="#3A332E" opacity=".55"/>'+
+  '<ellipse cx="27" cy="64" rx="4" ry="7" fill="#DDA97F" stroke="'+INK+'" stroke-width="2.5"/><ellipse cx="93" cy="64" rx="4" ry="7" fill="#DDA97F" stroke="'+INK+'" stroke-width="2.5"/>';
+  var shades='<rect x="33" y="52" width="24" height="16" rx="5" fill="#050805" stroke="'+INK+'" stroke-width="3"/><rect x="63" y="52" width="24" height="16" rx="5" fill="#050805" stroke="'+INK+'" stroke-width="3"/><path d="M57 58 H63" stroke="'+INK+'" stroke-width="3"/><path d="M37 56 L43 56 M67 56 L73 56" stroke="#00FF41" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>';
+  var nose='<path d="M60 64 Q56 74 60 76" fill="none" stroke="#B98A64" stroke-width="3" stroke-linecap="round"/>';
+  var face={
+   calm:shades+nose+'<path d="M48 86 H72" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/>',
+   proud:shades+nose+'<path d="M46 83 Q60 96 74 83" fill="none" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><path d="M47 83 Q60 92 73 83Z" fill="#E6FFEE" stroke="'+INK+'" stroke-width="2"/>',
+   alarm:'<circle cx="45" cy="60" r="9" fill="#E6FFEE" stroke="'+INK+'" stroke-width="3"/><circle cx="75" cy="60" r="9" fill="#E6FFEE" stroke="'+INK+'" stroke-width="3"/><circle cx="45" cy="60" r="2.5" fill="'+INK+'"/><circle cx="75" cy="60" r="2.5" fill="'+INK+'"/><path d="M33 46 L53 52 M87 46 L67 52" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>'+nose+'<ellipse cx="60" cy="87" rx="7" ry="6" fill="'+INK+'"/><rect x="34" y="74" width="24" height="12" rx="4" fill="#050805" stroke="'+INK+'" stroke-width="3" transform="rotate(-8 46 80)"/><rect x="62" y="74" width="24" height="12" rx="4" fill="#050805" stroke="'+INK+'" stroke-width="3" transform="rotate(8 74 80)" opacity="0"/>'
   };
-  return '<svg viewBox="0 0 120 145" aria-hidden="true" focusable="false"><ellipse cx="60" cy="139" rx="40" ry="5" fill="rgba(0,0,0,.18)"/>'+
-  '<ellipse cx="60" cy="96" rx="38" ry="42" fill="#8B5E3C" stroke="'+INK+'" stroke-width="4"/><ellipse cx="60" cy="106" rx="23" ry="28" fill="#E8C9A0" stroke="'+INK+'" stroke-width="3"/>'+
-  '<path d="M26 60 L22 36 L44 48Z M94 60 L98 36 L76 48Z" fill="#8B5E3C" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/>'+
-  '<path d="M26 40 L60 28 L94 40 L60 52Z" fill="'+INK+'"/><path d="M90 42 V58" stroke="#CC5A92" stroke-width="3"/><circle cx="90" cy="60" r="3" fill="#CC5A92"/>'+
-  (eyes[m]||eyes.calm)+'<path d="M53 76 L67 76 L60 90Z" fill="#D69D50" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
-  '<path d="M48 108 L60 114 L48 122Z M72 108 L60 114 L72 122Z" fill="#CC5A92" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="114" r="4" fill="#CC5A92" stroke="'+INK+'" stroke-width="3"/>'+
-  '<path d="M24 92 Q16 112 30 126" fill="#6E4527" stroke="'+INK+'" stroke-width="4"/><path d="M96 92 Q104 112 90 126" fill="#6E4527" stroke="'+INK+'" stroke-width="4"/></svg>';
+  return '<svg viewBox="0 0 120 145" aria-hidden="true" focusable="false">'+f+(face[m]||face.calm)+'</svg>';
 }
-function setChar(el,mood){el.dataset.mood=mood;el.innerHTML=el.dataset.who==="mario"?mario(mood):owl(mood)}
-$$(".char").forEach(function(el){setChar(el,el.dataset.mood)});
-
-function burst(text,fill,w){
-  var pts=[],n=22,cx=100,cy=80;
-  for(var i=0;i<n*2;i++){var r=i%2?44:78,a=Math.PI*i/n;pts.push((cx+Math.cos(a)*r*1.25).toFixed(1)+","+(cy+Math.sin(a)*r).toFixed(1))}
-  var fs=w||40;
-  return '<svg viewBox="0 0 200 160"><polygon points="'+pts.join(" ")+'" fill="'+fill+'" stroke="'+INK+'" stroke-width="5" stroke-linejoin="round"/><text x="100" y="92" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="'+fs+'" textLength="'+Math.round(text.length*fs*0.56)+'" lengthAdjust="spacingAndGlyphs" fill="#E6E3EF" stroke="'+INK+'" stroke-width="3" paint-order="stroke" letter-spacing="1">'+text+'</text></svg>';
-}
-(function(){var g=$("#sunburst"),s="",n=16;for(var i=0;i<n;i++){var a0=2*Math.PI*i/n,a1=a0+Math.PI/n;s+='<path d="M100 100 L'+(100+Math.cos(a0)*100).toFixed(1)+' '+(100+Math.sin(a0)*100).toFixed(1)+' L'+(100+Math.cos(a1)*100).toFixed(1)+' '+(100+Math.sin(a1)*100).toFixed(1)+'Z" fill="'+(i%2?"#CC5A92":"#69A8CF")+'" opacity=".55"/>'}g.innerHTML=s})();
+function setChar(el,mood){el.dataset.mood=mood;el.innerHTML=el.dataset.who==="son"?son(mood):dad(mood)}
 
 /* ---------- language ---------- */
 var LANG="en";
@@ -646,7 +645,7 @@ function pressed(a,b,first){a.setAttribute("aria-pressed",first);b.setAttribute(
 
 /* ---------- characters ---------- */
 $$(".char").forEach(function(el){setChar(el,el.dataset.mood)});
-(function(){var g=$("#sunburst"),s="",n=16;for(var i=0;i<n;i++){var a0=2*Math.PI*i/n,a1=a0+Math.PI/n;s+='<path d="M100 100 L'+(100+Math.cos(a0)*100).toFixed(1)+' '+(100+Math.sin(a0)*100).toFixed(1)+' L'+(100+Math.cos(a1)*100).toFixed(1)+' '+(100+Math.sin(a1)*100).toFixed(1)+'Z" fill="'+(i%2?"#CC5A92":"#69A8CF")+'" opacity=".55"/>'}g.innerHTML=s})();
+(function(){var g=$("#sunburst"),s="",n=16;for(var i=0;i<n;i++){var a0=2*Math.PI*i/n,a1=a0+Math.PI/n;s+='<path d="M100 100 L'+(100+Math.cos(a0)*100).toFixed(1)+' '+(100+Math.sin(a0)*100).toFixed(1)+' L'+(100+Math.cos(a1)*100).toFixed(1)+' '+(100+Math.sin(a1)*100).toFixed(1)+'Z" fill="'+(i%2?"#00E640":"#2FD6C0")+'" opacity=".55"/>'}g.innerHTML=s})();
 
 /* ---------- static translation ---------- */
 var tr=[];
@@ -666,18 +665,18 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
   function draw(){
     var n=+s.value,W=640,x0=34,x1=606,step=(x1-x0)/(n-1),r=Math.min(14,step/2.5),g="";
     var yA=62,yR=170;
-    g+='<text x="8" y="22" style="fill:#69A8CF;font-size:14px">'+T("ATTENTION: every word sees every word","ATENCIÓN: cada palabra ve a todas")+'</text>';
-    g+='<text x="8" y="126" style="fill:#CC5A92;font-size:14px">'+T("RNN: word 1 → word 2 → ... → word "+n,"RNN: palabra 1 → palabra 2 → ... → palabra "+n)+'</text>';
+    g+='<text x="8" y="22" style="fill:#2FD6C0;font-size:14px">'+T("ATTENTION: every word sees every word","ATENCIÓN: cada palabra ve a todas")+'</text>';
+    g+='<text x="8" y="126" style="fill:#00E640;font-size:14px">'+T("RNN: word 1 → word 2 → ... → word "+n,"RNN: palabra 1 → palabra 2 → ... → palabra "+n)+'</text>';
     // attention arcs from the last word to all others
     for(var i=0;i<n-1;i++){
       var xi=x0+i*step,xl=x0+(n-1)*step,h=18+(n-1-i)/(n-1)*34;
-      g+='<path d="M'+xi.toFixed(1)+' '+(yA-r)+' Q'+((xi+xl)/2).toFixed(1)+' '+(yA-r-h*1.6).toFixed(1)+' '+xl.toFixed(1)+' '+(yA-r)+'" fill="none" stroke="#69A8CF" stroke-width="'+(att?2.2:1)+'" opacity="'+(att?.75:.22)+'"/>';
+      g+='<path d="M'+xi.toFixed(1)+' '+(yA-r)+' Q'+((xi+xl)/2).toFixed(1)+' '+(yA-r-h*1.6).toFixed(1)+' '+xl.toFixed(1)+' '+(yA-r)+'" fill="none" stroke="#2FD6C0" stroke-width="'+(att?2.2:1)+'" opacity="'+(att?.75:.22)+'"/>';
     }
     for(var j=0;j<n;j++){
       var x=x0+j*step;
-      g+='<circle cx="'+x.toFixed(1)+'" cy="'+yA+'" r="'+r.toFixed(1)+'" fill="'+(att?"#69A8CF":"#2F2B58")+'" stroke="#000" stroke-width="2.5"/>';
-      if(j<n-1)g+='<line x1="'+(x+r).toFixed(1)+'" y1="'+yR+'" x2="'+(x+step-r).toFixed(1)+'" y2="'+yR+'" stroke="'+(j<lit?"#CC5A92":"#6B7280")+'" stroke-width="3"/>';
-      g+='<circle cx="'+x.toFixed(1)+'" cy="'+yR+'" r="'+r.toFixed(1)+'" fill="'+(j<=lit?"#CC5A92":"#2F2B58")+'" stroke="#000" stroke-width="2.5"/>';
+      g+='<circle cx="'+x.toFixed(1)+'" cy="'+yA+'" r="'+r.toFixed(1)+'" fill="'+(att?"#2FD6C0":"#0C2616")+'" stroke="#000" stroke-width="2.5"/>';
+      if(j<n-1)g+='<line x1="'+(x+r).toFixed(1)+'" y1="'+yR+'" x2="'+(x+step-r).toFixed(1)+'" y2="'+yR+'" stroke="'+(j<lit?"#00E640":"#6B7280")+'" stroke-width="3"/>';
+      g+='<circle cx="'+x.toFixed(1)+'" cy="'+yR+'" r="'+r.toFixed(1)+'" fill="'+(j<=lit?"#00E640":"#0C2616")+'" stroke="#000" stroke-width="2.5"/>';
     }
     svg.innerHTML=g;
     $("#n-len-v").textContent=n;
@@ -737,7 +736,7 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
 
 /* ---------- ch3a: by hand ---------- */
 (function(){
-  var toks=["Mario","reads","comics"];
+  var toks=["Leo","reads","comics"];
   var K=[[1,0],[0,1],[.7,.7]],Vv=[[1,0],[0,1],[1,1]];
   function softmax(a){var m=Math.max.apply(null,a),e=a.map(function(x){return Math.exp(x-m)}),s=e.reduce(function(x,y){return x+y},0);return e.map(function(x){return x/s})}
   function render(){
@@ -786,14 +785,14 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
 
 /* ---------- ch4: heads ---------- */
 (function(){
-  var words=["Mario","reads","the","old","comic","because","he","loves","attention"];
+  var words=["Leo","reads","the","old","comic","because","he","loves","attention"];
   var heads=[
-   {c:"#CC5A92",en:"Previous word",es:"Palabra anterior",p:function(){var a=[];for(var i=1;i<9;i++)a.push([i,i-1]);return a}},
-   {c:"#69A8CF",en:"Verb ↔ object",es:"Verbo ↔ objeto",p:function(){return[[1,4],[7,8]]}},
-   {c:"#58A982",en:"Subject ↔ verb",es:"Sujeto ↔ verbo",p:function(){return[[1,0],[7,6]]}},
-   {c:"#DDC070",en:"Who is 'he'?",es:"¿Quién es 'he' (él)?",p:function(){return[[6,0]]}},
-   {c:"#CC6259",en:"Adjective → noun",es:"Adjetivo → sustantivo",p:function(){return[[2,4],[3,4]]}},
-   {c:"#A78BFA",en:"Linking word",es:"Palabra de enlace",p:function(){return[[5,1],[5,7]]}}
+   {c:"#00E640",en:"Previous word",es:"Palabra anterior",p:function(){var a=[];for(var i=1;i<9;i++)a.push([i,i-1]);return a}},
+   {c:"#2FD6C0",en:"Verb ↔ object",es:"Verbo ↔ objeto",p:function(){return[[1,4],[7,8]]}},
+   {c:"#9BFFB0",en:"Subject ↔ verb",es:"Sujeto ↔ verbo",p:function(){return[[1,0],[7,6]]}},
+   {c:"#C6FF6B",en:"Who is 'he'?",es:"¿Quién es 'he' (él)?",p:function(){return[[6,0]]}},
+   {c:"#FF4D4D",en:"Adjective → noun",es:"Adjetivo → sustantivo",p:function(){return[[2,4],[3,4]]}},
+   {c:"#E0FF4F",en:"Linking word",es:"Palabra de enlace",p:function(){return[[5,1],[5,7]]}}
   ];
   var on={2:1,3:1};
   var chips=$("#head-chips");
@@ -812,7 +811,7 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
         g+='<path d="M'+a.toFixed(1)+' '+(yb-6)+' Q'+((a+b)/2).toFixed(1)+' '+(yb-6-hh*1.8).toFixed(1)+' '+b.toFixed(1)+' '+(yb-8)+'" fill="none" stroke="'+hd.c+'" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ar'+i+')"/>';
       });
     });
-    words.forEach(function(w,i){g+='<rect x="'+(xc(i)-gap/2+4)+'" y="'+yb+'" width="'+(gap-8)+'" height="30" rx="7" fill="#2F2B58" stroke="#000" stroke-width="3"/><text x="'+xc(i)+'" y="'+(yb+20)+'" text-anchor="middle" style="font-size:14px">'+w+'</text>'});
+    words.forEach(function(w,i){g+='<rect x="'+(xc(i)-gap/2+4)+'" y="'+yb+'" width="'+(gap-8)+'" height="30" rx="7" fill="#0C2616" stroke="#000" stroke-width="3"/><text x="'+xc(i)+'" y="'+(yb+20)+'" text-anchor="middle" style="font-size:14px">'+w+'</text>'});
     $("#head-svg").innerHTML=g;
   }
   render();onLang(render);
@@ -824,7 +823,7 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
   var PE=[];
   for(var p=0;p<NP;p++){var row=[];for(var k=0;k<D;k++){var i=Math.floor(k/2),a=p/Math.pow(10000,2*i/D);row.push(k%2?Math.cos(a):Math.sin(a))}PE.push(row)}
   function col(v){
-    var a=Math.abs(v),base=[36,33,72],t=v>0?[204,90,146]:[105,168,207];
+    var a=Math.abs(v),base=[7,23,12],t=v>0?[0,230,64]:[47,214,192];
     return "rgb("+Math.round(base[0]+(t[0]-base[0])*a)+","+Math.round(base[1]+(t[1]-base[1])*a)+","+Math.round(base[2]+(t[2]-base[2])*a)+")";
   }
   var cw=640/D,ch=190/NP,cells="";
@@ -832,11 +831,11 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
   var heat=$("#pe-heat");
   function render(){
     var p=+$("#pe-p").value;$("#pe-p-v").textContent=p;
-    heat.innerHTML=cells+'<rect x="1" y="'+(p*ch)+'" width="638" height="'+ch+'" fill="none" stroke="#DDC070" stroke-width="2.5"/>';
+    heat.innerHTML=cells+'<rect x="1" y="'+(p*ch)+'" width="638" height="'+ch+'" fill="none" stroke="#C6FF6B" stroke-width="2.5"/>';
     var h='<line x1="10" x2="630" y1="60" y2="60" stroke="#6B7280" stroke-dasharray="4 4"/>',pts=[];
     for(var q=0;q<NP;q++){var s=0;for(var k=0;k<D;k++)s+=PE[p][k]*PE[q][k];s/=D/2;pts.push((10+q*(620/(NP-1))).toFixed(1)+","+(60-s*46).toFixed(1))}
-    h+='<polyline fill="none" stroke="#69A8CF" stroke-width="3" stroke-linejoin="round" points="'+pts.join(" ")+'"/>';
-    h+='<circle cx="'+(10+p*(620/(NP-1)))+'" cy="14" r="6" fill="#DDC070" stroke="#000" stroke-width="2.5"/>';
+    h+='<polyline fill="none" stroke="#2FD6C0" stroke-width="3" stroke-linejoin="round" points="'+pts.join(" ")+'"/>';
+    h+='<circle cx="'+(10+p*(620/(NP-1)))+'" cy="14" r="6" fill="#C6FF6B" stroke="#000" stroke-width="2.5"/>';
     h+='<text x="10" y="116">'+T("position 0","posición 0")+'</text><text x="630" y="116" text-anchor="end">'+T("position 49","posición 49")+'</text>';
     $("#pe-sim").innerHTML=h;
   }
@@ -876,7 +875,7 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
 
 /* ---------- ch7: masking ---------- */
 (function(){
-  var toks=["‹s›","Mario","reads","old","comics"],mask=true;
+  var toks=["‹s›","Leo","reads","old","comics"],mask=true;
   function render(){
     var t=+$("#mk-t").value;$("#mk-t-v").textContent=t+" ("+toks[t-1]+")";
     var n=toks.length,h='<div class="mgrid" style="grid-template-columns:repeat('+(n+1)+',1fr)"><div class="mc hd"></div>';
@@ -954,9 +953,9 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
     $("#lr-w-v").textContent=w;
     for(var s=1;s<=maxS;s+=200)pts.push((30+s/maxS*600).toFixed(1)+","+(170-clamp(lr(s,w)/ymax,0,1)*150).toFixed(1));
     var g='<line x1="30" x2="630" y1="170" y2="170" stroke="#6B7280"/><line x1="30" x2="30" y1="14" y2="170" stroke="#6B7280"/>';
-    g+='<line x1="'+(30+w/maxS*600)+'" x2="'+(30+w/maxS*600)+'" y1="14" y2="170" stroke="#DDC070" stroke-dasharray="4 4"/>';
-    g+='<polyline fill="none" stroke="#CC5A92" stroke-width="3.5" stroke-linejoin="round" points="'+pts.join(" ")+'"/>';
-    g+='<text x="34" y="26">lr</text><text x="630" y="190" text-anchor="end">'+T("training steps (0 to 40,000)","pasos de entrenamiento (0 a 40,000)")+'</text><text x="'+(34+w/maxS*600)+'" y="190" style="fill:#DDC070">'+T("peak at step ","pico en el paso ")+w+'</text>';
+    g+='<line x1="'+(30+w/maxS*600)+'" x2="'+(30+w/maxS*600)+'" y1="14" y2="170" stroke="#C6FF6B" stroke-dasharray="4 4"/>';
+    g+='<polyline fill="none" stroke="#00E640" stroke-width="3.5" stroke-linejoin="round" points="'+pts.join(" ")+'"/>';
+    g+='<text x="34" y="26">lr</text><text x="630" y="190" text-anchor="end">'+T("training steps (0 to 40,000)","pasos de entrenamiento (0 a 40,000)")+'</text><text x="'+(34+w/maxS*600)+'" y="190" style="fill:#C6FF6B">'+T("peak at step ","pico en el paso ")+w+'</text>';
     $("#lr-svg").innerHTML=g;
     $("#lr-msg").innerHTML=T("Peak learning rate = <b>"+peak.toExponential(2)+"</b>. The paper used 4000 warmup steps: start small so early, noisy updates do not wreck the model, then ease off as 1/√step.","Tasa de aprendizaje máxima = <b>"+peak.toExponential(2)+"</b>. El artículo usó 4000 pasos de calentamiento: empezar pequeño para que las primeras actualizaciones ruidosas no dañen el modelo, y luego bajar como 1/√paso.");
   }
@@ -994,7 +993,7 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
    ["In the base Transformer, how many heads and what d_model?","En el Transformer base, ¿cuántas cabezas y qué d_model?",["4 heads, 256","8 heads, 512","16 heads, 1024","12 heads, 768"],["4 cabezas, 256","8 cabezas, 512","16 cabezas, 1024","12 cabezas, 768"],1,"8 heads of size 64 give 512. The big model used 16 heads and 1024.","8 cabezas de tamaño 64 dan 512. El modelo grande usó 16 cabezas y 1024."]
   ];
   var i=0,score=0,picked=null,done=false,box=$("#quiz"),owlEl=$("#q-owl");
-  function conf(){var cols=["#CC5A92","#69A8CF","#DDC070","#58A982"];for(var k=0;k<70;k++){var c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[k%4];c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(function(el){return function(){el.remove()}}(c),2800)}}
+  function conf(){var cols=["#00E640","#2FD6C0","#C6FF6B","#9BFFB0"];for(var k=0;k<70;k++){var c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[k%4];c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(function(el){return function(){el.remove()}}(c),2800)}}
   function draw(){
     if(i>=Q.length){
       var great=score>=Q.length-1;
@@ -1021,6 +1020,25 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
     nx.addEventListener("click",function(){i++;picked=null;setChar(owlEl,"calm");draw()});
   }
   draw();onLang(draw);
+})();
+
+/* ---------- digital rain ---------- */
+(function(){
+  var cv=$("#rain"),cx=cv.getContext("2d"),fs=16,cols,drops,W,H;
+  var G="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ΣΠΩ∂∇λ";
+  function size(){if(W===window.innerWidth&&H===window.innerHeight)return;W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;cols=Math.ceil(W/fs);drops=[];for(var i=0;i<cols;i++)drops.push(Math.random()*H/fs);cx.fillStyle="#020A04";cx.fillRect(0,0,W,H)}
+  function frame(){
+    cx.fillStyle="rgba(2,10,4,.08)";cx.fillRect(0,0,W,H);
+    cx.font=fs+"px monospace";
+    for(var i=0;i<cols;i++){
+      cx.fillStyle=Math.random()<.04?"#D8FFE2":"#00E640";
+      cx.fillText(G.charAt(Math.floor(Math.random()*G.length)),i*fs,drops[i]*fs);
+      if(drops[i]*fs>H&&Math.random()>.975)drops[i]=0;drops[i]+=.6;
+    }
+  }
+  size();window.addEventListener("resize",size);
+  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches){for(var k=0;k<60;k++)frame();return}
+  setInterval(frame,60);
 })();
 
 /* ---------- start ---------- */
