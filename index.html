@@ -144,7 +144,7 @@ h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;
 <header class="top" aria-label="Chapters">
   <div class="top-row">
   <div class="top-in"><b>ATTENTION!</b>
-    <a href="#c1" data-es="1 Problema">1 Problem</a><a href="#c2" data-es="2 Q-K-V">2 Q-K-V</a><a href="#c3" data-es="3 Mates">3 Math</a><a href="#c4" data-es="4 Cabezas">4 Heads</a><a href="#c5" data-es="5 Posición">5 Position</a><a href="#c6" data-es="6 Máquina">6 Machine</a><a href="#c7" data-es="7 Máscara">7 Masking</a><a href="#c8" data-es="8 ¿Por qué?">8 Why</a><a href="#c9" data-es="9 Resultados">9 Results</a><a href="#c10" data-es="10 Crea">10 Build</a><a href="#c11" data-es="11 Legado">11 Legacy</a><a href="#c12" data-es="12 Quiz">12 Quiz</a><a href="#c13" data-es="13 Aprende más">13 Learn more</a>
+    <a href="#why" data-es="Por qué importa">Why it matters</a><a href="#c1" data-es="1 Problema">1 Problem</a><a href="#c2" data-es="2 Q-K-V">2 Q-K-V</a><a href="#c3" data-es="3 Mates">3 Math</a><a href="#c4" data-es="4 Cabezas">4 Heads</a><a href="#c5" data-es="5 Posición">5 Position</a><a href="#c6" data-es="6 Máquina">6 Machine</a><a href="#c7" data-es="7 Máscara">7 Masking</a><a href="#c8" data-es="8 ¿Por qué?">8 Why</a><a href="#c9" data-es="9 Resultados">9 Results</a><a href="#c10" data-es="10 Crea">10 Build</a><a href="#c11" data-es="11 Legado">11 Legacy</a><a href="#c12" data-es="12 Quiz">12 Quiz</a><a href="#c13" data-es="13 Aprende más">13 Learn more</a>
   </div>
   <button type="button" class="modebtn" id="modebtn" aria-pressed="false"></button>
   <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
@@ -158,7 +158,7 @@ h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;
       <h1>ATTENTION IS <em>ALL</em> YOU NEED</h1>
       <p class="sub" data-es="El artículo del Transformer, en español sencillo.">The Transformer paper, in plain English.</p>
       <p class="lead" data-es="Trece capítulos cortos sobre el artículo de 2017 que arrancó el auge de la IA moderna. Mueve los controles, presiona los botones y rompe cosas sin riesgo.">Thirteen short chapters on the 2017 paper that started the modern AI boom. Drag the sliders, press the buttons and break things safely.</p>
-      <a class="btn" href="#c1" data-es="EMPEZAR A LEER">START READING</a> <a class="btn cy" id="resume" href="#c1" hidden></a>
+      <a class="btn" href="#why" data-es="EMPEZAR A LEER">START READING</a> <a class="btn cy" id="resume" href="#c1" hidden></a>
     </div>
     <div class="hero-art" aria-hidden="true">
       <svg class="sun" viewBox="0 0 200 200"><g id="sunburst"></g></svg>
@@ -199,6 +199,28 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .bar-row b{text-align:right;font-variant-numeric:tabular-nums}
 .formula{font:700 17px/1.5 "Courier New",monospace;background:#14161A;border:3px solid var(--line);border-radius:8px;padding:8px 12px;overflow-x:auto;color:var(--yellow)}
 </style>
+
+<!-- ============ WHY ============ -->
+<style>.why p{margin:0}.why h3{color:var(--magenta)}.cando{margin:6px 0 0;padding-left:22px}.cando li{margin:4px 0}</style>
+<section class="chap" id="why"><div class="wrap">
+  <div class="ribbon"><span class="no"><span data-es="POR QUÉ">WHY</span></span><h2><span data-es="Por qué importa este artículo">Why this paper matters</span></h2></div>
+  <p class="intro"><span data-es="Un artículo de 2017 se volvió, casi sin hacer ruido, el motor de buena parte de la IA moderna. Aquí está por qué vale la pena tu tiempo.">One 2017 paper quietly became the engine of much of modern AI. Here is why it is worth your time.</span></p>
+  <div class="strip">
+    <article class="panel wide">
+      <div class="say"><span class="char" data-who="son" data-mood="worried"></span><div class="bubble"><span data-es="¿Por qué me debería importar un artículo de 2017?">Why should I care about a paper from 2017?</span></div></div>
+      <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble"><span data-es="Porque es el motor de gran parte de la IA de hoy. Puedes usar herramientas de IA sin saber cómo funcionan, pero entender el motor te ayuda a juzgar qué pueden hacer, cuánto cuestan y dónde fallan.">Because it is the engine inside much of today's AI. You can use AI tools without knowing how they work, but understanding the engine helps you judge what they can do, what they cost, and where they fail.</span></div></div>
+    </article>
+    <article class="panel why"><h3><span data-es="ESTÁ EN TODAS PARTES">IT IS EVERYWHERE</span></h3><p><span data-es="Los grandes modelos de lenguaje, los asistentes de chat y de programación, la traducción automática, el reconocimiento de voz, los modelos de imágenes y la predicción de estructuras de proteínas (AlphaFold 2) se basan en la idea del Transformer de este artículo.">Large language models, chat and coding assistants, machine translation, speech recognition, image models and protein-structure prediction (AlphaFold 2) all build on the Transformer idea from this paper.</span></p></article>
+    <article class="panel why"><h3><span data-es="HIZO POSIBLE ESCALAR">IT MADE SCALE POSSIBLE</span></h3><p><span data-es="Quitar la cadena de una palabra a la vez permitió entrenar en paralelo en GPU. El modelo base se entrenó en unas 12 horas con 8 GPU, lo que abrió la puerta a modelos y conjuntos de datos mucho más grandes.">Dropping the one-word-at-a-time chain let training run in parallel on GPUs. The base model trained in about 12 hours on 8 GPUs, which opened the door to much bigger models and datasets.</span></p></article>
+    <article class="panel why"><h3><span data-es="EXPLICA COMPORTAMIENTOS REALES">IT EXPLAINS REAL BEHAVIOUR</span></h3><p><span data-es="Por qué las entradas largas salen caras (el término n²). Por qué los modelos escriben un token a la vez. Por qué el orden de las palabras necesita un tratamiento especial. Qué son de verdad una ventana de contexto y un token. Todo son consecuencias del diseño.">Why long inputs get expensive (the n² term). Why models write one token at a time. Why word order needs special handling. What a context window and a token really are. These are all consequences of the design.</span></p></article>
+    <article class="panel why"><h3><span data-es="EL NÚCLEO ES PEQUEÑO">THE CORE IS SMALL</span></h3><p><span data-es="Cuatro ideas cargan casi todo: atención query-key-value, pesos softmax, varias cabezas y señales de posición. No necesitas un doctorado, solo paciencia y unos cuantos controles.">Four ideas carry most of it: query-key-value attention, softmax weights, multiple heads, and position signals. You do not need a PhD, only patience and a few sliders.</span></p></article>
+    <article class="panel wide">
+      <h3><span data-es="AL FINAL PODRÁS...">BY THE END YOU CAN...</span></h3>
+      <ul class="cando"><li><span data-es="explicar la atención en una frase">explain attention in one sentence</span></li><li><span data-es="leer la fórmula softmax(QKᵀ/√d_k)·V y decir qué hace cada parte">read the formula softmax(QKᵀ/√d_k)·V and say what each part does</span></li><li><span data-es="estimar por qué duplicar la longitud de la entrada cuesta más del doble">estimate why doubling the input length costs more than double</span></li><li><span data-es="distinguir una afirmación sólida sobre IA de puro bombo">tell a solid claim about AI from hype</span></li></ul>
+      <p style="margin-top:10px;font-size:15px"><span data-es="¿Poco tiempo? Activa LECTURA RÁPIDA en la barra superior para ocultar los paneles de matemáticas más profundas.">Short on time? Switch on QUICK READ in the top bar to hide the deeper maths panels.</span></p>
+    </article>
+  </div>
+</div></section>
 
 <!-- ============ CHAPTER 1 ============ -->
 <style>
