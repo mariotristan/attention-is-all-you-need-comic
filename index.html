@@ -62,6 +62,26 @@ html,body{height:100%;overflow:hidden}
 .char svg{display:block;width:100%;height:auto;filter:none}
 .btn[aria-pressed="true"]::before,.chip[aria-pressed="true"]::before{content:"\2713\00a0"}
 .lang button[aria-pressed="true"]::before{content:none}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gl{border-bottom:2px dotted var(--magenta);cursor:help}
+.gl:focus-visible{outline:3px solid #D55E00;outline-offset:2px;border-radius:3px}
+#gl-tip{position:fixed;z-index:60;max-width:300px;background:#14161A;color:#fff;border:3px solid var(--line);border-radius:8px;padding:8px 12px;font:700 15px/1.35 var(--body);box-shadow:4px 4px 0 var(--shadow);pointer-events:none}
+#gl-tip[hidden]{display:none}
+.recap{max-width:62ch;background:var(--soft);border:3px solid var(--line);border-radius:8px;padding:8px 14px;margin:0 0 18px}
+.recap b{font:400 18px var(--display);letter-spacing:1px;color:var(--magenta)}
+.recap ol{margin:4px 0 0;padding-left:22px;font:700 15px/1.45 "Courier New",monospace}
+.recap li{opacity:.75}.recap li.now{opacity:1;color:var(--text);background:var(--yellow);border-radius:4px;padding:0 6px;margin-left:-6px;width:fit-content}
+.predict{background:var(--soft);border:3px dashed var(--line);border-radius:8px;padding:8px 12px;margin:8px 0 12px}
+.myth p{margin:0 0 6px}
+.modebtn{flex:none;font:400 15px var(--display);letter-spacing:.5px;color:var(--text);background:var(--soft);border:3px solid var(--line);border-radius:999px;padding:3px 12px;margin:0 8px 0 4px;cursor:pointer;white-space:nowrap}
+.modebtn[aria-pressed="true"]{background:var(--yellow);color:#14121F}
+.modebtn[aria-pressed="true"]::before{content:"\2713\00a0"}
+body.quick .deep{display:none}
+.top a.seen::after{content:" \2713";font-size:.8em;color:var(--green)}
+.top a.on.seen::after{color:#14121F}
+#resume[hidden]{display:none}
+@media print{.deckbar,.top{display:none}}
 </style>
 <style>
 .hero{position:relative;padding:44px 0 36px;overflow:hidden}
@@ -124,8 +144,9 @@ h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;
 <header class="top" aria-label="Chapters">
   <div class="top-row">
   <div class="top-in"><b>ATTENTION!</b>
-    <a href="#c1" data-es="1 Problema">1 Problem</a><a href="#c2" data-es="2 Q-K-V">2 Q-K-V</a><a href="#c3" data-es="3 Mates">3 Math</a><a href="#c4" data-es="4 Cabezas">4 Heads</a><a href="#c5" data-es="5 Posición">5 Position</a><a href="#c6" data-es="6 Máquina">6 Machine</a><a href="#c7" data-es="7 Máscara">7 Masking</a><a href="#c8" data-es="8 ¿Por qué?">8 Why</a><a href="#c9" data-es="9 Resultados">9 Results</a><a href="#c10" data-es="10 Legado">10 Legacy</a><a href="#c11" data-es="11 Quiz">11 Quiz</a><a href="#c12" data-es="12 Aprende más">12 Learn more</a>
+    <a href="#c1" data-es="1 Problema">1 Problem</a><a href="#c2" data-es="2 Q-K-V">2 Q-K-V</a><a href="#c3" data-es="3 Mates">3 Math</a><a href="#c4" data-es="4 Cabezas">4 Heads</a><a href="#c5" data-es="5 Posición">5 Position</a><a href="#c6" data-es="6 Máquina">6 Machine</a><a href="#c7" data-es="7 Máscara">7 Masking</a><a href="#c8" data-es="8 ¿Por qué?">8 Why</a><a href="#c9" data-es="9 Resultados">9 Results</a><a href="#c10" data-es="10 Crea">10 Build</a><a href="#c11" data-es="11 Legado">11 Legacy</a><a href="#c12" data-es="12 Quiz">12 Quiz</a><a href="#c13" data-es="13 Aprende más">13 Learn more</a>
   </div>
+  <button type="button" class="modebtn" id="modebtn" aria-pressed="false"></button>
   <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
   </div>
   <div class="bar"><i id="prog"></i></div>
@@ -136,8 +157,8 @@ h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;
       <span class="kick" data-es="CÓMIC PARA PRINCIPIANTES">A BEGINNER'S COMIC</span>
       <h1>ATTENTION IS <em>ALL</em> YOU NEED</h1>
       <p class="sub" data-es="El artículo del Transformer, en español sencillo.">The Transformer paper, in plain English.</p>
-      <p class="lead" data-es="Doce capítulos cortos sobre el artículo de 2017 que arrancó el auge de la IA moderna. Mueve los controles, presiona los botones y rompe cosas sin riesgo.">Twelve short chapters on the 2017 paper that started the modern AI boom. Drag the sliders, press the buttons and break things safely.</p>
-      <a class="btn" href="#c1" data-es="EMPEZAR A LEER">START READING</a>
+      <p class="lead" data-es="Trece capítulos cortos sobre el artículo de 2017 que arrancó el auge de la IA moderna. Mueve los controles, presiona los botones y rompe cosas sin riesgo.">Thirteen short chapters on the 2017 paper that started the modern AI boom. Drag the sliders, press the buttons and break things safely.</p>
+      <a class="btn" href="#c1" data-es="EMPEZAR A LEER">START READING</a> <a class="btn cy" id="resume" href="#c1" hidden></a>
     </div>
     <div class="hero-art" aria-hidden="true">
       <svg class="sun" viewBox="0 0 200 200"><g id="sunburst"></g></svg>
@@ -199,6 +220,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
     </article>
     <article class="panel wide">
       <h3 data-es="PRUÉBALO: CADENA vs TODO A LA VEZ">TRY IT: CHAIN vs ALL-AT-ONCE</h3>
+      <div class="predict" data-p="p1"></div>
       <label class="lbl" for="n-len"><span data-es="Longitud de la oración (palabras)">Sentence length (words)</span><span id="n-len-v">12</span></label>
       <input id="n-len" type="range" min="4" max="48" step="1" value="12" aria-label="Sentence length">
       <div class="row" style="margin:8px 0"><button class="btn mg" id="n-play" data-es="REPRODUCIR AMBOS">PLAY BOTH</button></div>
@@ -212,6 +234,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       <div class="say"><span class="char" data-who="son" data-mood="happy"></span><div class="bubble" data-es="¿Entonces la idea del artículo es tirar la cadena?">So the paper's idea is to throw the chain away?</div></div>
       <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble" data-es="Exacto. La atención ya existía como complemento de las RNN (Bahdanau et al., 2014). Vaswani et al. preguntaron: ¿y si la atención es <b>toda</b> la máquina? Lo llamaron <b>Transformer</b>: sin recurrencia, sin convoluciones.">Exactly. Attention already existed as an add-on to RNNs (Bahdanau et al., 2014). Vaswani et al. asked: what if attention is the <b>whole</b> machine? They called it the <b>Transformer</b>: no recurrence, no convolutions.</div></div>
     </article>
+  <article class="panel wide myth"><span class="cap" data-es="MITO vs REALIDAD">MYTH vs FACT</span><p><b class="neg"><span data-es="MITO:">MYTH:</span></b> <span data-es="La atención fue inventada en este artículo.">Attention was invented in this paper.</span></p><p><b class="pos"><span data-es="REALIDAD:">FACT:</span></b> <span data-es="La atención ya existía (Bahdanau et al., 2014) como complemento de las RNN. La novedad de este artículo fue quitar la recurrencia y usar solo atención.">Attention already existed (Bahdanau et al., 2014) as an add-on to RNNs. This paper's novelty was removing the recurrence and using attention alone.</span></p></article>
   </div>
 </div></section>
 
@@ -235,8 +258,8 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
     <article class="panel wide">
       <h3 data-es="EL TRUCO DE LA BIBLIOTECA">THE LIBRARY TRICK</h3>
       <div class="qkv">
-        <div class="box"><b class="l" style="color:var(--yellow)">Q</b><h4 data-es="QUERY (CONSULTA)">QUERY</h4><span data-es="Lo que <b>yo</b> estoy buscando. Cada palabra genera una.">What <b>I</b> am looking for. Each word makes one.</span></div>
-        <div class="box"><b class="l" style="color:var(--cyan)">K</b><h4 data-es="KEY (CLAVE)">KEY</h4><span data-es="La etiqueta de cada libro: con qué se <b>ofrece</b> una palabra para ser encontrada.">The label on each book: what a word <b>offers</b> to be found by.</span></div>
+        <div class="box"><b class="l" style="color:var(--magenta)">Q</b><h4 data-es="QUERY (CONSULTA)">QUERY</h4><span data-es="Lo que <b>yo</b> estoy buscando. Cada palabra genera una.">What <b>I</b> am looking for. Each word makes one.</span></div>
+        <div class="box"><b class="l" style="color:#A64B00">K</b><h4 data-es="KEY (CLAVE)">KEY</h4><span data-es="La etiqueta de cada libro: con qué se <b>ofrece</b> una palabra para ser encontrada.">The label on each book: what a word <b>offers</b> to be found by.</span></div>
         <div class="box"><b class="l" style="color:var(--green)">V</b><h4 data-es="VALUE (VALOR)">VALUE</h4><span data-es="El contenido del libro: lo que una palabra <b>entrega</b> si la eliges.">The content of the book: what a word <b>hands over</b> if you pick it.</span></div>
       </div>
       <p style="margin:12px 0 0" data-es="Compara una query con cada key, convierte los puntajes en porcentajes (softmax) y mezcla los values con esos porcentajes. Esa mezcla es el nuevo significado de la palabra.">Compare a query with every key, turn the scores into percentages (softmax), then blend the values using those percentages. That blend is the word's new meaning.</p>
@@ -255,6 +278,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       <div class="say"><span class="char" data-who="son" data-mood="happy"></span><div class="bubble shout" data-es="¡Cambia una palabra y 'it' apunta a otra cosa!">Change one word and 'it' points somewhere else!</div></div>
       <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble" data-es="Por eso la atención es tan útil: el vínculo entre <b>it</b> y aquello a lo que se refiere se hace en <b>un solo salto</b>, sin importar qué tan lejos estén.">That is why attention is so useful: the link between <b>it</b> and the thing it refers to is made in <b>one hop</b>, however far apart they sit.</div></div>
     </article>
+  <article class="panel wide myth"><span class="cap" data-es="MITO vs REALIDAD">MYTH vs FACT</span><p><b class="neg"><span data-es="MITO:">MYTH:</span></b> <span data-es="Los pesos de atención muestran exactamente lo que el modelo entiende.">Attention weights show exactly what the model understands.</span></p><p><b class="pos"><span data-es="REALIDAD:">FACT:</span></b> <span data-es="Son una pista útil de por dónde fluye la información, pero no una explicación completa de por qué el modelo da una respuesta.">They are a useful clue about where information flows, but not a full explanation of why a model gives an answer.</span></p></article>
   </div>
 </div></section>
 
@@ -278,8 +302,9 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
         <div id="hand-tbl"></div>
       </div>
     </article>
-    <article class="panel wide">
+    <article class="deep panel wide">
       <h3 data-es="¿POR QUÉ DIVIDIR ENTRE √d_k?">WHY DIVIDE BY √d_k?</h3>
+      <div class="predict" data-p="p2"></div>
       <div class="two">
         <div>
           <p style="margin:0 0 6px;font-size:15px" data-es="Una query se encuentra con ocho keys aleatorias. Al crecer los vectores, los productos punto se agrandan y el softmax se vuelve un «el ganador se lo lleva todo» con casi nada de gradiente.">One query meets eight random keys. As vectors get longer, dot products get bigger and softmax turns into a hard winner-takes-all with almost no gradient.</p>
@@ -295,6 +320,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       </div>
       <div class="say r" style="margin-top:12px"><span class="char" data-who="dad" data-mood="alarm"></span><div class="bubble" data-es="Si las partes de q y k tienen varianza 1, q·k tiene varianza <b>d_k</b>. Dividir entre √d_k la devuelve a 1. El artículo señala que sin escalar, la atención de producto punto pierde frente a la aditiva cuando d_k es grande.">If q and k have unit-variance parts, q·k has variance <b>d_k</b>. Dividing by √d_k puts it back at 1. The paper notes that without scaling, dot-product attention loses to additive attention when d_k is large.</div></div>
     </article>
+  <article class="panel wide myth"><span class="cap" data-es="MITO vs REALIDAD">MYTH vs FACT</span><p><b class="neg"><span data-es="MITO:">MYTH:</span></b> <span data-es="El softmax elige una palabra ganadora.">Softmax picks one winning word.</span></p><p><b class="pos"><span data-es="REALIDAD:">FACT:</span></b> <span data-es="El softmax le da una parte a cada palabra y las partes suman 100%. La salida es una mezcla, no una sola elección (salvo que los puntajes sean extremos, como muestra la demo sin escalar).">Softmax gives every word a share and the shares add up to 100%. The output is a blend, not a single choice (unless the scores are extreme, as the unscaled demo shows).</span></p></article>
   </div>
 </div></section>
 
@@ -317,10 +343,11 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
         <div class="box"><h4>8 × 64 = 512</h4><span data-es="Las salidas se <b>concatenan</b> de vuelta a d_model = 512 y se mezclan con una matriz más.">Outputs are <b>concatenated</b> back to d_model = 512, then mixed by one more matrix.</span></div>
       </div>
     </article>
-    <article class="panel wide">
+    <article class="deep panel wide">
       <div class="say"><span class="char" data-who="son" data-mood="shocked"></span><div class="bubble" data-es="¡Ocho cabezas suena caro!">Eight heads sounds expensive!</div></div>
       <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble" data-es="No tanto: cada cabeza es más pequeña (64 en vez de 512), así que el costo total es <b>casi igual al de una sola cabeza grande</b>, pero el modelo puede fijarse en cosas distintas en subespacios distintos.">Not really: each head is smaller (64 instead of 512), so the total cost is <b>about the same as one big head</b>, but the model can look at different things in different subspaces.</div></div>
     </article>
+  <article class="panel wide myth"><span class="cap" data-es="MITO vs REALIDAD">MYTH vs FACT</span><p><b class="neg"><span data-es="MITO:">MYTH:</span></b> <span data-es="Los diseñadores asignan un trabajo a cada cabeza, como gramática o correferencia.">Designers assign each head a job, like grammar or coreference.</span></p><p><b class="pos"><span data-es="REALIDAD:">FACT:</span></b> <span data-es="Nadie asigna trabajos. Las cabezas aprenden su papel durante el entrenamiento. Las figuras del artículo muestran algunas cabezas claramente especializadas, pero muchas se comportan de forma menos ordenada.">Nobody assigns jobs. Heads learn their roles during training. The paper's figures show some clearly specialized heads, but many heads behave in less tidy ways.</span></p></article>
   </div>
 </div></section>
 
@@ -338,9 +365,10 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       <p style="margin:10px 0 4px;font-size:15px" data-es="<b>Similitud</b> entre tu posición y todas las demás. Es máxima contigo mismo y baja con la distancia, así que las palabras cercanas se ven cercanas."><b>Similarity</b> between your position and every other one. It peaks at yourself and fades with distance, so nearby words look nearby.</p>
       <svg class="svgbox" id="pe-sim" viewBox="0 0 640 120" role="img" aria-label="Similarity to other positions"></svg>
     </article>
-    <article class="panel wide">
+    <article class="deep panel wide">
       <div class="say r"><span class="char" data-who="dad" data-mood="calm"></span><div class="bubble" data-es="Las dimensiones bajas cambian rápido (ondas cortas) y las altas despacio (hasta 10000·2π). Juntas funcionan como las manecillas de un reloj. El artículo también probó embeddings de posición <b>aprendidos</b> y obtuvo resultados casi idénticos, pero eligió senos esperando manejar <b>oraciones más largas</b> que las vistas en el entrenamiento.">Low dimensions flip fast (short waves), high ones flip slowly (up to 10000·2π). Together they act like the hands of a clock. The paper also tried <b>learned</b> position embeddings and got nearly identical results, but picked sines hoping to handle <b>longer sentences</b> than seen in training.</div></div>
     </article>
+  <article class="panel wide myth"><span class="cap" data-es="MITO vs REALIDAD">MYTH vs FACT</span><p><b class="neg"><span data-es="MITO:">MYTH:</span></b> <span data-es="La atención descubre sola el orden de las palabras.">Attention figures out word order by itself.</span></p><p><b class="pos"><span data-es="REALIDAD:">FACT:</span></b> <span data-es="La atención por sí sola no ve el orden: si revuelves las entradas, cada palabra recibe la misma mezcla. La posición se tiene que sumar a los embeddings.">Attention alone is order-blind: shuffle the inputs and each word gets the same blend. Position has to be added to the embeddings.</span></p></article>
   </div>
 </div></section>
 
@@ -357,7 +385,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .blk.on{outline:5px solid var(--yellow);outline-offset:2px;transform:scale(1.03)}
 .b-emb{background:#CFE8F7}.b-att{background:var(--magenta);color:#FFFFFF}.b-mask{background:#004E7C;color:#FFFFFF}.b-ff{background:var(--cyan)}.b-out{background:var(--green);color:#fff}.b-cross{background:var(--yellow)}
 .mach-out{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kvarrow{grid-column:1/-1;text-align:center;font:400 18px var(--display);letter-spacing:1px;color:var(--yellow)}
+.kvarrow{grid-column:1/-1;text-align:center;font:400 18px var(--display);letter-spacing:1px;color:var(--magenta)}
 @media(max-width:620px){.mach{grid-template-columns:1fr}.mach-out{grid-template-columns:1fr}}
 </style>
 <section class="chap" id="c6"><div class="wrap">
@@ -375,9 +403,15 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       <div class="say r" style="margin-top:12px"><span class="char" data-who="dad" data-mood="calm"></span><div class="bubble" id="m-say" aria-live="polite"></div></div>
     </article>
     <article class="panel wide">
+      <h3><span data-es="SIGUE UNA ORACIÓN">TRACE ONE SENTENCE</span> <small><span data-es="'the cat sat', una cabeza, d = 4, pesos aleatorios sin entrenar">'the cat sat', one head, d = 4, untrained random weights</span></small></h3>
+      <div class="row"><button class="btn sm" id="tr-prev"><span data-es="◀ ATRÁS">◀ BACK</span></button><span id="tr-count" style="font:400 22px var(--display)">1 / 6</span><button class="btn sm mg" id="tr-next"><span data-es="SIGUIENTE ▶">NEXT ▶</span></button></div>
+      <div id="tr-body" aria-live="polite" style="margin-top:10px;overflow-x:auto"></div>
+    </article>
+    <article class="deep panel wide">
       <div class="say"><span class="char" data-who="son" data-mood="happy"></span><div class="bubble" data-es="¿Qué son los bloques 'Add &amp; Norm'?">What are the 'Add &amp; Norm' bits?</div></div>
       <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble" data-es="Una <b>conexión residual</b> (se suma la entrada de vuelta, para que la información y los gradientes fluyan fácil) seguida de <b>normalización de capa</b>: <i>LayerNorm(x + Sublayer(x))</i>. Toda subcapa del artículo produce tamaño 512 para que esta suma funcione.">A <b>residual connection</b> (add the input back, so information and gradients flow easily) followed by <b>layer normalization</b>: <i>LayerNorm(x + Sublayer(x))</i>. Every sublayer in the paper outputs size 512 so this adding works.</div></div>
     </article>
+  <article class="panel wide myth"><span class="cap" data-es="MITO vs REALIDAD">MYTH vs FACT</span><p><b class="neg"><span data-es="MITO:">MYTH:</span></b> <span data-es="Al usarlo, el decodificador lee toda la traducción de una vez.">At test time the decoder reads the whole translation at once.</span></p><p><b class="pos"><span data-es="REALIDAD:">FACT:</span></b> <span data-es="Al usarlo, escribe una palabra, la vuelve a introducir y escribe la siguiente. Solo el entrenamiento procesa todas las posiciones en paralelo.">At test time it writes one word, feeds it back in, then writes the next. Only training processes all positions in parallel.</span></p></article>
   </div>
 </div></section>
 
@@ -413,6 +447,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       <div class="say"><span class="char" data-who="son" data-mood="worried"></span><div class="bubble" data-es="Pero ¿por qué el entrenamiento necesita máscara? La traducción completa está ahí mismo.">But why does training need a mask? The full translation is right there.</div></div>
       <div class="say r"><span class="char" data-who="dad" data-mood="alarm"></span><div class="bubble" data-es="Porque al usarlo de verdad <b>no</b> está ahí. El Transformer entrena todas las posiciones en paralelo, así que ocultamos el futuro con puntajes de <b>−∞</b> antes del softmax (se vuelven 0%). Además, las salidas del decodificador se <b>desplazan una posición a la derecha</b>, de modo que la posición <i>i</i> predice la palabra <i>i</i> usando solo palabras anteriores a <i>i</i>.">Because at test time it is <b>not</b> there. The Transformer trains all positions in parallel, so we hide the future with <b>−∞</b> scores before softmax (they become 0%). The decoder's outputs are also <b>shifted right by one</b>, so position <i>i</i> predicts word <i>i</i> from words before <i>i</i> only.</div></div>
     </article>
+  <article class="panel wide myth"><span class="cap" data-es="MITO vs REALIDAD">MYTH vs FACT</span><p><b class="neg"><span data-es="MITO:">MYTH:</span></b> <span data-es="La máscara es un truco para la inferencia.">The mask is a trick for inference.</span></p><p><b class="pos"><span data-es="REALIDAD:">FACT:</span></b> <span data-es="La máscara importa sobre todo en el entrenamiento, donde la respuesta completa está disponible y hay que ocultarla. En la inferencia las palabras futuras simplemente aún no existen.">The mask matters most in training, where the full answer is available and must be hidden. At inference the future words simply do not exist yet.</span></p></article>
   </div>
 </div></section>
 
@@ -425,6 +460,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       <h3 data-es="LA CARRERA DE COSTOS <small>por capa, n palabras, d dimensiones</small>">THE COST RACE <small>per layer, n words, d dimensions</small></h3>
       <div class="two">
         <div>
+          <div class="predict" data-p="p3"></div>
           <label class="lbl" for="cr-n"><span data-es="Longitud de la oración n">Sentence length n</span><span id="cr-n-v">100</span></label>
           <input id="cr-n" type="range" min="10" max="2000" step="10" value="100" aria-label="Sentence length n">
           <label class="lbl" for="cr-d"><span data-es="Ancho d">Width d</span><span id="cr-d-v">512</span></label>
@@ -442,9 +478,10 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
         </tbody>
       </table>
     </article>
-    <article class="panel wide">
+    <article class="deep panel wide">
       <div class="say r"><span class="char" data-who="dad" data-mood="calm"></span><div class="bubble" data-es="La autoatención es más barata que la recurrencia siempre que <b>n &lt; d</b>, lo habitual en oraciones (n suele ser de 20 a 100, d es 512). Además es <b>totalmente paralela</b>. La trampa: el término n² duele con entradas muy largas. El artículo sugiere mirar solo una ventana cercana en esos casos.">Self-attention is cheaper than recurrence whenever <b>n &lt; d</b>, which is usual for sentences (n is often 20 to 100, d is 512). It is also <b>fully parallel</b>. The catch: the n² term hurts for very long inputs. The paper suggests looking only at a nearby window for those cases.</div></div>
     </article>
+  <article class="panel wide myth"><span class="cap" data-es="MITO vs REALIDAD">MYTH vs FACT</span><p><b class="neg"><span data-es="MITO:">MYTH:</span></b> <span data-es="La autoatención siempre es más barata que las alternativas.">Self-attention is always cheaper than the alternatives.</span></p><p><b class="pos"><span data-es="REALIDAD:">FACT:</span></b> <span data-es="Su trabajo crece con n². Con entradas muy largas puede costar más que la recurrencia, por eso existen la atención restringida y otros trucos.">Its work grows with n². For very long inputs it can cost more than recurrence, which is why restricted attention and other tricks exist.</span></p></article>
   </div>
 </div></section>
 
@@ -479,8 +516,9 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       </div>
       <div class="bleu" id="bleu"></div>
     </article>
-    <article class="panel wide">
+    <article class="deep panel wide">
       <h3 data-es="EL CALENDARIO DE LA TASA DE APRENDIZAJE <small>calentar y luego bajar</small>">THE LEARNING-RATE SCHEDULE <small>warm up, then decay</small></h3>
+      <div class="predict" data-p="p4"></div>
       <div class="formula" style="font-size:14px">lrate = d_model^-0.5 · min( step^-0.5 , step · warmup^-1.5 )</div>
       <label class="lbl" for="lr-w"><span data-es="Pasos de calentamiento">Warmup steps</span><span id="lr-w-v">4000</span></label>
       <input id="lr-w" type="range" min="500" max="16000" step="500" value="4000" aria-label="Warmup steps">
@@ -491,6 +529,36 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       <div class="say"><span class="char" data-who="son" data-mood="rich"></span><div class="bubble shout" data-es="¡28.4 BLEU y una fracción del costo de entrenamiento!">28.4 BLEU and a fraction of the training cost!</div></div>
       <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble" data-es="El modelo grande marcó un nuevo récord en inglés→alemán, superando resultados previos <b>incluidos los ensambles</b> por más de 2 BLEU. En inglés→francés llegó a 41.8 (Tabla 2 y resumen; el texto de la sección 6.1 dice 41.0) tras 3.5 días con 8 GPU. También generalizó al análisis sintáctico del inglés, así que no era solo un truco de traducción.">The big model set a new best on English→German, beating earlier results <b>including ensembles</b> by over 2 BLEU. On English→French it reached 41.8 (Table 2 and abstract; Section 6.1 text says 41.0) after 3.5 days on 8 GPUs. It also generalized to English constituency parsing, so it was not just a translation trick.</div></div>
     </article>
+  <article class="panel wide myth"><span class="cap" data-es="MITO vs REALIDAD">MYTH vs FACT</span><p><b class="neg"><span data-es="MITO:">MYTH:</span></b> <span data-es="Un BLEU de 28.4 significa que el 28.4% de las oraciones están bien.">A BLEU of 28.4 means 28.4% of sentences are right.</span></p><p><b class="pos"><span data-es="REALIDAD:">FACT:</span></b> <span data-es="BLEU mide el traslape de secuencias de palabras con traducciones humanas en una escala de 0 a 100. Es una regla útil, no un porcentaje de oraciones correctas.">BLEU scores overlap of word sequences with human translations on a 0 to 100 scale. It is a useful yardstick, not a percentage of correct sentences.</span></p></article>
+  </div>
+</div></section>
+
+
+<!-- ============ CHAPTER 10 (build) ============ -->
+<style>
+.sbt{border-collapse:separate;border-spacing:3px;margin:8px 0;font-size:14px}
+.sbt th{font:400 16px var(--display);letter-spacing:.5px;padding:2px 6px;text-align:center;background:none}
+.sbt th[scope=row]{text-align:right}
+.sbt td{min-width:52px;height:40px;text-align:center;border:3px solid var(--line);border-radius:6px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.sbt td.masked{background:var(--bg);color:var(--red)}
+.sbt tr.selrow td{outline:3px solid var(--yellow);outline-offset:0}
+#sb-in{width:100%;font:700 18px var(--body);padding:8px 12px;border:3px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+</style>
+<section class="chap" id="c10"><div class="wrap">
+  <div class="ribbon"><span class="no" data-es="CAP 10">CH 10</span><h2 data-es="Crea tu propia atención">Build your own attention</h2></div>
+  <p class="intro" data-es="Escribe una oración corta y una cabeza de atención diminuta (una cabeza, d = 8) calcula los pesos reales, en vivo, aquí en tu navegador. Los pesos son aleatorios y sin entrenar, así que los patrones muestran el <b>mecanismo</b>, no el significado.">Type a short sentence and a tiny attention head (one head, d = 8) computes the real weights, live, right here in your browser. The weights are random and untrained, so the patterns show the <b>mechanism</b>, not meaning.</p>
+  <div class="strip">
+    <article class="panel wide">
+      <label class="lbl" for="sb-in"><span data-es="Tu oración (se usan las primeras 6 palabras)">Your sentence (first 6 words are used)</span></label>
+      <input id="sb-in" type="text" maxlength="60" value="the cat sat on the mat" autocomplete="off">
+      <div class="chips" id="sb-chips" role="group" aria-label="Options"></div>
+      <div style="overflow-x:auto"><table class="sbt" id="sb-tbl"></table></div>
+      <div class="note" id="sb-detail" aria-live="polite"></div>
+    </article>
+    <article class="panel wide">
+      <span class="cap" data-es="EXPERIMENTOS">EXPERIMENTS</span>
+      <div class="say r"><span class="char" data-who="dad" data-mood="proud"></span><div class="bubble" data-es="<b>1.</b> Escribe <i>cat dog cat dog</i> y activa <b>Q = K</b>: las palabras repetidas se encuentran. <b>2.</b> Activa la <b>máscara causal</b>: el triángulo superior derecho pasa a 0%. <b>3.</b> Escribe <i>the the the the</i> con la <b>posición</b> activada y desactivada: sin posición todas las filas son iguales, porque la atención no distingue las palabras. <b>4.</b> Apaga <b>÷√d_k</b> y mira cómo los pesos se vuelven más agudos."><b>1.</b> Type <i>cat dog cat dog</i> and switch on <b>Q = K</b>: repeated words find each other. <b>2.</b> Switch on <b>causal mask</b>: the top-right triangle goes to 0%. <b>3.</b> Type <i>the the the the</i> with <b>position</b> on and off: without position the rows are identical, because attention cannot tell the words apart. <b>4.</b> Turn <b>÷√d_k</b> off and see the weights get sharper.</div></div>
+    </article>
   </div>
 </div></section>
 
@@ -499,8 +567,8 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .tl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
 .tl .chip{font-size:19px}
 </style>
-<section class="chap" id="c10"><div class="wrap">
-  <div class="ribbon"><span class="no" data-es="CAP 10">CH 10</span><h2 data-es="Lo que pasó después">What happened next</h2></div>
+<section class="chap" id="c11"><div class="wrap">
+  <div class="ribbon"><span class="no" data-es="CAP 11">CH 11</span><h2 data-es="Lo que pasó después">What happened next</h2></div>
   <p class="intro" data-es="Un artículo de traducción se volvió el plano de gran parte de la IA moderna. Toca un año.">A translation paper became the blueprint for most of modern AI. Tap a year.</p>
   <div class="strip">
     <article class="panel wide">
@@ -533,8 +601,8 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:50;pointer-events:none;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
 </style>
-<section class="chap" id="c11"><div class="wrap">
-  <div class="ribbon"><span class="no" data-es="CAP 11">CH 11</span><h2 data-es="Nivel jefe: el quiz">Boss level: the quiz</h2></div>
+<section class="chap" id="c12"><div class="wrap">
+  <div class="ribbon"><span class="no" data-es="CAP 12">CH 12</span><h2 data-es="Nivel jefe: el quiz">Boss level: the quiz</h2></div>
   <p class="intro" data-es="Ocho preguntas. El Profesor Softmax te está viendo.">Eight questions. Professor Softmax is watching.</p>
   <div class="strip">
     <article class="panel wide">
@@ -555,8 +623,8 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .learn a span{display:block;font-size:15px;opacity:.9}
 @media(max-width:820px){.learn{grid-template-columns:1fr}}
 </style>
-<section class="chap" id="c12"><div class="wrap">
-  <div class="ribbon"><span class="no" data-es="CAP 12">CH 12</span><h2 data-es="¿Quieres aprender más?">Want to learn more?</h2></div>
+<section class="chap" id="c13"><div class="wrap">
+  <div class="ribbon"><span class="no" data-es="CAP 13">CH 13</span><h2 data-es="¿Quieres aprender más?">Want to learn more?</h2></div>
   <p class="intro" data-es="Terminaste el cómic. Aquí tienes por dónde seguir. Los enlaces se abren en una pestaña nueva.">You finished the comic. Here is where to go next. Links open in a new tab.</p>
   <div class="learn">
     <article class="panel"><h3 data-es="EL ARTÍCULO">THE PAPER</h3><ul>
@@ -570,6 +638,9 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
     <article class="panel"><h3 data-es="VÍDEOS">VIDEOS</h3><ul>
       <li><a href="https://www.youtube.com/@3blue1brown" target="_blank" rel="noopener noreferrer"><b>3Blue1Brown</b><span data-es="Lecciones animadas y preciosas sobre redes neuronales, incluida una serie sobre transformers y atención.">Beautiful animated lessons on neural networks, including a series on transformers and attention.</span></a></li>
       <li><a href="https://www.youtube.com/@AndrejKarpathy" target="_blank" rel="noopener noreferrer"><b>Andrej Karpathy</b><span data-es="Construye un GPT pequeño desde cero, en código, paso a paso.">Build a small GPT from scratch, in code, step by step.</span></a></li>
+    </ul></article>
+    <article class="panel"><h3 data-es="HOJA DE REFERENCIA">CHEAT SHEET</h3><ul>
+      <li><a href="notes.html" target="_blank" rel="noopener noreferrer"><b data-es="Resumen de una página (imprimible)">One-page summary (printable)</b><span data-es="La idea clave y la fórmula de cada capítulo en una sola página. Usa Imprimir en tu navegador para guardarla como PDF.">Every chapter's key idea and formula on a single page. Use your browser's Print to save it as a PDF.</span></a></li>
     </ul></article>
     <article class="panel"><h3 data-es="RECUERDA">REMEMBER</h3><p style="margin:0" data-es="Los números siguen al artículo (modelos base y grande, puntajes BLEU, hiperparámetros). Los mapas de atención del cómic están hechos a mano para enseñar, no extraídos de un modelo real entrenado.">Numbers here follow the paper (base and big models, BLEU scores, hyperparameters). Attention maps in the comic are hand-made for teaching, not read out of a real trained model.</p></article>
   </div>
@@ -683,7 +754,7 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
     $("#n-len-v").textContent=n;
     $("#n-rnn").textContent=n+" "+T("steps","pasos");
     $("#n-rnn2").textContent=T("Word 1 reaches word "+n+" after "+(n-1)+" hand-offs.","La palabra 1 llega a la palabra "+n+" tras "+(n-1)+" traspasos.");
-    $("#n-att").textContent="1 "+T("step","paso");
+    $("#n-att").textContent="1 "+T("step","paso");alt("#rnn-svg",T("Diagram for "+n+" words. Attention: every word connects directly to the last word in 1 hop. RNN: a chain of "+n+" steps, one after another.","Diagrama de "+n+" palabras. Atención: cada palabra se conecta directo con la última en 1 salto. RNN: una cadena de "+n+" pasos, uno tras otro."));
     $("#n-att2").textContent=T("All "+n+" words processed together. Any two words are 1 hop apart.","Las "+n+" palabras se procesan juntas. Dos palabras cualesquiera están a 1 salto.");
   }
   s.addEventListener("input",function(){clearInterval(timer);lit=-1;att=false;draw()});
@@ -716,7 +787,7 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
     var mx=Math.max.apply(null,w);
     for(var i=0;i<words.length;i++){
       var hgt=Math.round(w[i]/mx*62)+2;
-      h+='<div class="tk"><div class="pc">'+(w[i]>=.05?Math.round(w[i]*100)+"%":"")+'</div><div class="barv"><i style="height:'+hgt+'px;opacity:'+(.35+.65*w[i]/mx)+'"></i></div><button type="button" class="'+(i===sel?"sel":"")+'" data-i="'+i+'">'+word(i)+'</button></div>';
+      h+='<div class="tk"><div class="pc">'+(w[i]>=.05?Math.round(w[i]*100)+"%":"")+'</div><div class="barv"><i style="height:'+hgt+'px;opacity:'+(.35+.65*w[i]/mx)+'"></i></div><button type="button" class="'+(i===sel?"sel":"")+'" data-i="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+word(i)+', '+T("gets ","recibe ")+Math.round(w[i]*100)+'%">'+word(i)+'</button></div>';
     }
     box.innerHTML=h;
     $$("button",box).forEach(function(b){b.addEventListener("click",function(){sel=+b.dataset.i;render()})});
@@ -813,7 +884,7 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
       });
     });
     words.forEach(function(w,i){g+='<rect x="'+(xc(i)-gap/2+4)+'" y="'+yb+'" width="'+(gap-8)+'" height="30" rx="7" fill="#E9EEF5" stroke="#000" stroke-width="3"/><text x="'+xc(i)+'" y="'+(yb+20)+'" text-anchor="middle" style="font-size:14px">'+w+'</text>'});
-    $("#head-svg").innerHTML=g;
+    $("#head-svg").innerHTML=g;alt("#head-svg",T("Arrows between words for heads: ","Flechas entre palabras para las cabezas: ")+(heads.filter(function(h,i){return on[i]}).map(function(h){return T(h.en,h.es)}).join(", ")||T("none selected","ninguna seleccionada")));
   }
   render();onLang(render);
 })();
@@ -838,7 +909,7 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
     h+='<polyline fill="none" stroke="#0072B2" stroke-width="3" stroke-linejoin="round" points="'+pts.join(" ")+'"/>';
     h+='<circle cx="'+(10+p*(620/(NP-1)))+'" cy="14" r="6" fill="#B8860B" stroke="#000" stroke-width="2.5"/>';
     h+='<text x="10" y="116">'+T("position 0","posición 0")+'</text><text x="630" y="116" text-anchor="end">'+T("position 49","posición 49")+'</text>';
-    $("#pe-sim").innerHTML=h;
+    $("#pe-sim").innerHTML=h;alt("#pe-sim",T("Similarity of position "+p+" to all positions: highest at itself, falling as the distance grows.","Similitud de la posición "+p+" con todas: máxima consigo misma y baja al aumentar la distancia."));alt("#pe-heat",T("Heatmap of positional encodings, 50 positions by 64 dimensions. Row "+p+" is highlighted. Low dimensions alternate quickly, high dimensions change slowly.","Mapa de calor de codificaciones posicionales, 50 posiciones por 64 dimensiones. La fila "+p+" está resaltada. Las dimensiones bajas alternan rápido y las altas cambian despacio."));
   }
   $("#pe-p").addEventListener("input",render);render();onLang(render);
 })();
@@ -886,7 +957,7 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
       for(var c=0;c<n;c++){var ok=!mask||c<=r;h+='<div class="mc '+(ok?"ok":"no")+(r===t-1?" q":"")+'">'+(ok?"✓":"−∞")+'</div>'}
     }
     h+='</div>';
-    $("#mk-grid").innerHTML=h;
+    $("#mk-grid").innerHTML=h;alt("#mk-grid",T("Mask grid, "+(mask?"mask on: each word sees itself and earlier words only":"mask off: every word sees every word")+". Word being written: "+t+" of 5.","Cuadrícula de máscara, "+(mask?"con máscara: cada palabra ve solo a sí misma y a las anteriores":"sin máscara: cada palabra ve a todas")+". Palabra que se escribe: "+t+" de 5."));
     var seen=toks.filter(function(_,c){return !mask||c<=t-1}),hidden=toks.filter(function(_,c){return mask&&c>t-1});
     $("#mk-msg").innerHTML=mask?
       T("While writing word "+t+" ('<b>"+toks[t-1]+"</b>') it may look at: <b>"+seen.join(", ")+"</b>."+(hidden.length?" Hidden: "+hidden.join(", ")+".":" Nothing hidden yet: it is the last word."),
@@ -957,7 +1028,7 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
     g+='<line x1="'+(30+w/maxS*600)+'" x2="'+(30+w/maxS*600)+'" y1="14" y2="170" stroke="#B8860B" stroke-dasharray="4 4"/>';
     g+='<polyline fill="none" stroke="#D55E00" stroke-width="3.5" stroke-linejoin="round" points="'+pts.join(" ")+'"/>';
     g+='<text x="34" y="26">lr</text><text x="630" y="190" text-anchor="end">'+T("training steps (0 to 40,000)","pasos de entrenamiento (0 a 40,000)")+'</text><text x="'+(34+w/maxS*600)+'" y="190" style="fill:#7A5B00">'+T("peak at step ","pico en el paso ")+w+'</text>';
-    $("#lr-svg").innerHTML=g;
+    $("#lr-svg").innerHTML=g;alt("#lr-svg",T("Learning rate rises linearly to a peak of "+peak.toExponential(2)+" at step "+w+", then falls as 1 over the square root of the step.","La tasa de aprendizaje sube linealmente hasta un pico de "+peak.toExponential(2)+" en el paso "+w+" y luego baja como 1 entre la raíz del paso."));
     $("#lr-msg").innerHTML=T("Peak learning rate = <b>"+peak.toExponential(2)+"</b>. The paper used 4000 warmup steps: start small so early, noisy updates do not wreck the model, then ease off as 1/√step.","Tasa de aprendizaje máxima = <b>"+peak.toExponential(2)+"</b>. El artículo usó 4000 pasos de calentamiento: empezar pequeño para que las primeras actualizaciones ruidosas no dañen el modelo, y luego bajar como 1/√paso.");
   }
   $("#lr-w").addEventListener("input",renderLr);renderLr();onLang(renderLr);
@@ -981,30 +1052,270 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
   render();onLang(render);
 })();
 
-/* ---------- ch11: quiz ---------- */
+
+/* ---------- helpers for the extra features ---------- */
+function alt(sel,txt){var e=$(sel);if(e)e.setAttribute("aria-label",txt)}
+function hstr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mrng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gs(r){var u=1-r(),v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem("aiayn-"+k);localStorage.setItem("aiayn-"+k,v)}catch(e){return null}}
+function lsget(k){try{return localStorage.getItem("aiayn-"+k)}catch(e){return null}}
+
+/* ---------- tiny attention engine (shared by the sandbox and the trace) ---------- */
+var Eng=(function(){
+  function wordVec(w,d){var r=mrng(hstr(w+"|"+d)),v=[];for(var i=0;i<d;i++)v.push(gs(r)*.7);return v}
+  function mat(seed,d){var r=mrng(seed),m=[];for(var i=0;i<d;i++){var row=[];for(var j=0;j<d;j++)row.push(gs(r)*1.5/Math.sqrt(d));m.push(row)}return m}
+  function ident(d){var m=[];for(var i=0;i<d;i++){var r=[];for(var j=0;j<d;j++)r.push(i===j?1:0);m.push(r)}return m}
+  function pe(p,d){var v=[];for(var k=0;k<d;k++){var i=Math.floor(k/2),a=p/Math.pow(10000,2*i/d);v.push(k%2?Math.cos(a):Math.sin(a))}return v}
+  function mv(x,m){var d=m[0].length,o=[];for(var j=0;j<d;j++){var s=0;for(var i=0;i<x.length;i++)s+=x[i]*m[i][j];o.push(s)}return o}
+  function dot(a,b){var s=0;for(var i=0;i<a.length;i++)s+=a[i]*b[i];return s}
+  function run(words,o){
+    var d=o.d,n=words.length,E=words.map(function(w){return wordVec(w,d)});
+    var X=E.map(function(e,p){var q=o.pos?pe(p,d):null;return e.map(function(x,k){return x+(q?q[k]:0)})});
+    var Wq=o.tie?ident(d):mat(11,d),Wk=o.tie?ident(d):mat(22,d),Wv=mat(33,d);
+    var Q=X.map(function(x){return mv(x,Wq)}),K=X.map(function(x){return mv(x,Wk)}),V=X.map(function(x){return mv(x,Wv)});
+    var S=[],A=[],O=[];
+    for(var i=0;i<n;i++){
+      var row=[],sc=[];
+      for(var j=0;j<n;j++){var s=dot(Q[i],K[j]);sc.push(o.scale?s/Math.sqrt(d):s)}
+      var mx=-1e9;sc.forEach(function(s,j){if(!(o.mask&&j>i))mx=Math.max(mx,s)});
+      var ex=sc.map(function(s,j){return(o.mask&&j>i)?0:Math.exp(s-mx)}),z=ex.reduce(function(a,b){return a+b},0);
+      var a=ex.map(function(e){return e/z});
+      S.push(sc);A.push(a);
+      var out=new Array(d).fill(0);a.forEach(function(w,j){for(var k=0;k<d;k++)out[k]+=w*V[j][k]});O.push(out);
+    }
+    return{E:E,X:X,Q:Q,K:K,V:V,S:S,A:A,O:O,PE:X.map(function(_,p){return pe(p,d)})};
+  }
+  return{run:run};
+})();
+function n2(x){return(x<0?"":"+")+x.toFixed(2)}
+function vecs(v,k){return "["+v.slice(0,k).map(function(x){return x.toFixed(2)}).join(", ")+(v.length>k?", …":"")+"]"}
+
+/* ---------- ch10: sandbox ---------- */
+(function(){
+  var opt={pos:true,scale:true,mask:false,tie:false},sel=0,inp=$("#sb-in");
+  var LBL={pos:["+ position","+ posición"],scale:["÷ √d_k","÷ √d_k"],mask:["causal mask","máscara causal"],tie:["Q = K (no learned weights)","Q = K (sin pesos aprendidos)"]};
+  function words(){return inp.value.trim().split(/\s+/).filter(Boolean).slice(0,6).map(function(w){return w.toLowerCase().replace(/[^\p{L}\p{N}']/gu,"")}).filter(Boolean)}
+  function render(){
+    var ws=words();if(!ws.length)ws=["…"];
+    if(sel>=ws.length)sel=ws.length-1;
+    var r=Eng.run(ws,{d:8,pos:opt.pos,scale:opt.scale,mask:opt.mask,tie:opt.tie});
+    var ch="";
+    Object.keys(LBL).forEach(function(k){ch+='<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+opt[k]+'">'+T(LBL[k][0],LBL[k][1])+'</button>'});
+    $("#sb-chips").innerHTML=ch;
+    $$(".chip",$("#sb-chips")).forEach(function(b){b.addEventListener("click",function(){opt[b.dataset.k]=!opt[b.dataset.k];render()})});
+    var h='<caption class="sr-only">'+T("Attention weights: each row is a word asking, each column a word being looked at","Pesos de atención: cada fila es una palabra que pregunta, cada columna una palabra a la que se mira")+'</caption><tr><th></th>';
+    ws.forEach(function(w){h+='<th scope="col">'+w+'</th>'});h+='</tr>';
+    ws.forEach(function(w,i){
+      h+='<tr class="'+(i===sel?"selrow":"")+'"><th scope="row">'+w+'</th>';
+      for(var j=0;j<ws.length;j++){
+        var a=r.A[i][j],masked=opt.mask&&j>i,txt=masked?"−∞":Math.round(a*100)+"%";
+        h+='<td data-i="'+i+'" class="'+(masked?"masked":"")+'" style="'+(masked?"":"background:rgba(0,114,178,"+(a*.95+.04).toFixed(2)+");color:"+(a>.45?"#fff":"#14161A"))+'" tabindex="0" role="button" aria-label="'+w+" → "+ws[j]+": "+txt+'">'+txt+'</td>';
+      }
+      h+='</tr>';
+    });
+    $("#sb-tbl").innerHTML=h;
+    $$("#sb-tbl td").forEach(function(td){function pick(){sel=+td.dataset.i;render()}td.addEventListener("click",pick);td.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}})});
+    // detail for the selected word
+    var i=sel,top=0;r.A[i].forEach(function(a,j){if(a>r.A[i][top])top=j});
+    var list=ws.map(function(w,j){return(opt.mask&&j>i)?null:"<b>"+w+"</b> "+r.S[i][j].toFixed(2)+" → "+Math.round(r.A[i][j]*100)+"%"}).filter(Boolean).join(" · ");
+    $("#sb-detail").innerHTML=T("Row <b>"+ws[i]+"</b> (tap another row to change). Score → weight: "+list+". Its new vector (first 4 numbers): "+vecs(r.O[i],4)+". It listens most to <b>"+ws[top]+"</b>.",
+      "Fila <b>"+ws[i]+"</b> (toca otra fila para cambiar). Puntaje → peso: "+list+". Su nuevo vector (primeros 4 números): "+vecs(r.O[i],4)+". Escucha más a <b>"+ws[top]+"</b>.");
+    alt("#sb-tbl",T("Attention matrix for "+ws.join(" "),"Matriz de atención para "+ws.join(" ")));
+  }
+  inp.addEventListener("input",function(){sel=0;render()});
+  render();onLang(render);
+})();
+
+/* ---------- ch6: trace one sentence ---------- */
+(function(){
+  var ws=["the","cat","sat"],r=Eng.run(ws,{d:4,pos:true,scale:true,mask:false,tie:false}),step=0,N=6;
+  var raw=Eng.run(ws,{d:4,pos:false,scale:true,mask:false,tie:false});
+  var q=2; // 'sat' is the query
+  function table(head,rows){return '<table class="cmp"><thead><tr>'+head.map(function(x){return"<th>"+x+"</th>"}).join("")+'</tr></thead><tbody>'+rows.map(function(rw){return"<tr>"+rw.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table>'}
+  function render(){
+    var h="",es=LANG==="es";
+    if(step===0)h='<p>'+T("<b>1. Tokens.</b> The sentence is split into words (really sub-word pieces): <b>the</b>, <b>cat</b>, <b>sat</b>. We will follow what happens to <b>sat</b>.","<b>1. Tokens.</b> La oración se divide en palabras (en realidad en trozos de palabra): <b>the</b>, <b>cat</b>, <b>sat</b>. Seguiremos qué le pasa a <b>sat</b>.")+'</p>';
+    if(step===1)h='<p>'+T("<b>2. Embeddings.</b> Each word becomes a list of numbers (here 4, the paper uses 512).","<b>2. Embeddings.</b> Cada palabra se vuelve una lista de números (aquí 4, el artículo usa 512).")+'</p>'+table([T("word","palabra"),"embedding"],ws.map(function(w,i){return[w,vecs(raw.X[i],4)]}));
+    if(step===2)h='<p>'+T("<b>3. Add position.</b> A sine/cosine pattern for each position is added, so the model knows the order.","<b>3. Suma la posición.</b> Se suma un patrón de seno/coseno por posición, así el modelo conoce el orden.")+'</p>'+table([T("word","palabra"),T("position","posición"),T("embedding + position","embedding + posición")],ws.map(function(w,i){return[w,vecs(r.PE[i],4),vecs(r.X[i],4)]}));
+    if(step===3)h='<p>'+T("<b>4. Q, K, V.</b> Three different learned matrices turn each vector into a query, a key and a value.","<b>4. Q, K, V.</b> Tres matrices aprendidas distintas convierten cada vector en una query, una key y un value.")+'</p>'+table([T("word","palabra"),"Q","K","V"],ws.map(function(w,i){return[w,vecs(r.Q[i],4),vecs(r.K[i],4),vecs(r.V[i],4)]}));
+    if(step===4)h='<p>'+T("<b>5. Scores.</b> The query of <b>sat</b> is compared with every key (dot product), then divided by √4 = 2.","<b>5. Puntajes.</b> La query de <b>sat</b> se compara con cada key (producto punto) y se divide entre √4 = 2.")+'</p>'+table([T("compare sat with","compara sat con"),"q·k",T("÷ 2","÷ 2")],ws.map(function(w,j){return[w,(r.S[q][j]*2).toFixed(2),r.S[q][j].toFixed(2)]}));
+    if(step===5){var o=r.O[q];h='<p>'+T("<b>6. Softmax and blend.</b> Scores become percentages, and the values are mixed with those percentages. That mix is the new vector for <b>sat</b>.","<b>6. Softmax y mezcla.</b> Los puntajes se vuelven porcentajes y los values se mezclan con ellos. Esa mezcla es el nuevo vector de <b>sat</b>.")+'</p>'+table([T("word","palabra"),T("weight","peso"),"V"],ws.map(function(w,j){return[w,Math.round(r.A[q][j]*100)+"%",vecs(r.V[j],4)]}))+'<p><b>'+T("New vector for sat","Nuevo vector de sat")+':</b> '+vecs(o,4)+'</p><p style="font-size:14px">'+T("Next come Add &amp; Norm, the feed-forward network and 5 more layers like this one. The numbers are random, so the weights show the mechanism, not real grammar.","Siguen Add &amp; Norm, la red feed-forward y otras 5 capas como esta. Los números son aleatorios, así que los pesos muestran el mecanismo, no gramática real.")+'</p>'}
+    $("#tr-body").innerHTML=h;
+    $("#tr-count").textContent=(step+1)+" / "+N;
+    $("#tr-prev").disabled=step===0;$("#tr-next").disabled=step===N-1;
+  }
+  $("#tr-prev").addEventListener("click",function(){step=Math.max(0,step-1);render()});
+  $("#tr-next").addEventListener("click",function(){step=Math.min(N-1,step+1);render()});
+  render();onLang(render);
+})();
+
+/* ---------- predict first ---------- */
+(function(){
+  var P={
+   p1:{q:["A sentence has 40 words. How many hand-offs in a row does an RNN need to link word 1 to word 40?","Una oración tiene 40 palabras. ¿Cuántos traspasos seguidos necesita una RNN para unir la palabra 1 con la 40?"],o:[["1","1"],["39","39"],["40 × 40 = 1600","40 × 40 = 1600"]],c:1,e:["One hand-off per step, so 39. Attention does it in 1 hop. Try the slider below.","Un traspaso por paso, o sea 39. La atención lo hace en 1 salto. Prueba el control de abajo."]},
+   p2:{q:["With d_k = 512 and NO scaling, what will softmax do to 8 random keys?","Con d_k = 512 y SIN escalar, ¿qué hará el softmax con 8 keys aleatorias?"],o:[["Spread weight evenly","Repartir el peso por igual"],["Put almost all weight on one key","Poner casi todo el peso en una sola key"],["Give the same answer as with scaling","Dar la misma respuesta que con escalado"]],c:1,e:["Unscaled scores have a spread of about √512 ≈ 23, so softmax becomes nearly one-hot. Check it below.","Los puntajes sin escalar tienen una dispersión de unos √512 ≈ 23, así que el softmax se vuelve casi one-hot. Compruébalo abajo."]},
+   p3:{q:["Sentence length n = 1000 words, width d = 512. Which layer type does less work?","Longitud n = 1000 palabras, ancho d = 512. ¿Qué tipo de capa hace menos trabajo?"],o:[["Self-attention (n²·d)","Autoatención (n²·d)"],["Recurrent (n·d²)","Recurrente (n·d²)"],["They are equal","Son iguales"]],c:1,e:["n²·d = 512M but n·d² = 262M, so recurrence does less raw work when n > d. Attention still wins on parallelism.","n²·d = 512M pero n·d² = 262M, así que la recurrencia hace menos trabajo bruto cuando n > d. La atención aún gana en paralelismo."]},
+   p4:{q:["How does the learning rate behave over training in this paper?","¿Cómo se comporta la tasa de aprendizaje durante el entrenamiento en este artículo?"],o:[["Starts high and only falls","Empieza alta y solo baja"],["Starts tiny, rises, then falls","Empieza diminuta, sube y luego baja"],["Stays constant","Se mantiene constante"]],c:1,e:["Linear warmup for 4000 steps, then decay as 1/√step. Drag the slider to move the peak.","Calentamiento lineal durante 4000 pasos y luego baja como 1/√paso. Mueve el control para cambiar el pico."]}
+  };
+  var ans={};
+  function render(){
+    $$(".predict").forEach(function(el){
+      var id=el.dataset.p,p=P[id],es=LANG==="es"?1:0,a=ans[id];
+      var h='<span class="cap">'+T("PREDICT FIRST","PREDICE PRIMERO")+'</span><div class="pq" style="font-weight:700;margin:2px 0 6px">'+p.q[es]+'</div><div class="opts" style="margin:6px 0">';
+      p.o.forEach(function(o,k){
+        var cl=a===undefined?"":(k===p.c?" right":(k===a?" wrong":""));
+        h+='<button type="button" class="opt'+cl+'" data-k="'+k+'"'+(a!==undefined?" disabled":"")+'>'+o[es]+'</button>';
+      });
+      h+='</div>';
+      if(a!==undefined)h+='<div class="note" style="margin:6px 0 12px"><b>'+(a===p.c?T("Nice call! ","¡Bien visto! "):T("Not quite. ","No exactamente. "))+'</b>'+p.e[es]+'</div>';
+      el.innerHTML=h;
+      $$(".opt",el).forEach(function(b){b.addEventListener("click",function(){ans[id]=+b.dataset.k;render()})});
+    });
+  }
+  render();onLang(render);
+})();
+
+/* ---------- formula so far (recap) ---------- */
+(function(){
+  var R=[
+   [2,"Attention = a blend of the values V","Atención = una mezcla de los values V"],
+   [3,"softmax( Q·Kᵀ / √d_k ) · V","softmax( Q·Kᵀ / √d_k ) · V"],
+   [4,"concat( head₁ … head₈ ) · W_O, each head = the line above","concat( cabeza₁ … cabeza₈ ) · W_O, cada cabeza = la línea de arriba"],
+   [5,"input = embedding + position (sin / cos)","entrada = embedding + posición (sen / cos)"],
+   [6,"[ multi-head → Add&Norm → feed-forward → Add&Norm ] × 6, plus a decoder","[ multicabeza → Add&Norm → feed-forward → Add&Norm ] × 6, más un decodificador"],
+   [7,"decoder self-attention: scores of future words = −∞","autoatención del decodificador: puntajes de palabras futuras = −∞"],
+   [8,"why: O(1) sequential steps, n²·d work per layer","por qué: O(1) pasos secuenciales, n²·d de trabajo por capa"],
+   [9,"trained with Adam + warmup → 28.4 BLEU (EN→DE)","entrenado con Adam + calentamiento → 28.4 BLEU (EN→DE)"]
+  ];
+  function render(){
+    R.forEach(function(r){
+      var c=$("#c"+r[0]+" .recap");
+      if(!c){var intro=$("#c"+r[0]+" p.intro");if(!intro)return;intro.insertAdjacentHTML("afterend",'<div class="recap" role="note"></div>');c=$("#c"+r[0]+" .recap")}
+      var es=LANG==="es"?2:1,h='<b>'+T("THE FORMULA SO FAR","LA FÓRMULA HASTA AHORA")+'</b><ol>';
+      R.forEach(function(x){if(x[0]<=r[0])h+='<li class="'+(x[0]===r[0]?"now":"")+'">'+x[es]+'</li>'});
+      c.innerHTML=h+'</ol>';
+    });
+  }
+  render();onLang(render);
+})();
+
+/* ---------- progress, resume, quick mode ---------- */
+(function(){
+  var seen={};try{seen=JSON.parse(lsget("seen")||"{}")}catch(e){}
+  var navs=$$(".top-in a"),res=$("#resume");
+  function mark(){navs.forEach(function(a){a.classList.toggle("seen",!!seen[a.getAttribute("href").slice(1)])})}
+  function chapTitle(id){var a=navs.filter(function(a){return a.getAttribute("href")==="#"+id})[0];return a?a.textContent.replace(/^\d+\s*/,""):id}
+  function resume(){
+    var last=lsget("last");
+    if(last&&/^c\d+$/.test(last)&&last!=="c1"){res.hidden=false;res.setAttribute("href","#"+last);res.textContent=T("CONTINUE: ","CONTINUAR: ")+last.replace("c","")+" "+chapTitle(last)}
+    else res.hidden=true;
+  }
+  document.addEventListener("slidechange",function(e){
+    var id=e.detail;if(/^c\d+$/.test(id)){seen[id]=1;store("seen",JSON.stringify(seen));store("last",id)}
+    mark();
+  });
+  mark();resume();onLang(function(){resume();mark()});
+  // quick mode
+  var qb=$("#modebtn"),quick=lsget("quick")==="1";
+  function qr(){document.body.classList.toggle("quick",quick);qb.setAttribute("aria-pressed",quick);qb.textContent=T("QUICK READ","LECTURA RÁPIDA");qb.title=T("Hide the deeper maths panels","Oculta los paneles de matemáticas más profundas")}
+  qb.addEventListener("click",function(){quick=!quick;store("quick",quick?"1":"0");qr()});
+  qr();onLang(qr);
+})();
+
+/* ---------- glossary ---------- */
+var GL={
+  softmax:{re:{en:/softmax/i,es:/softmax/i},d:["Turns any list of scores into percentages that add up to 100%. Bigger scores get bigger shares.","Convierte cualquier lista de puntajes en porcentajes que suman 100%. Los puntajes mayores reciben una parte mayor."]},
+  embedding:{re:{en:/embeddings?/i,es:/embeddings?/i},d:["A list of numbers (a vector) that stands for a word. Similar words get similar numbers.","Una lista de números (un vector) que representa una palabra. Palabras parecidas reciben números parecidos."]},
+  hidden:{re:{en:/hidden state/i,es:/estado oculto/i},d:["The memory an RNN carries from one word to the next.","La memoria que una RNN lleva de una palabra a la siguiente."]},
+  gradient:{re:{en:/gradients?/i,es:/gradientes?/i},d:["The training signal that says how to nudge each weight to be less wrong. Tiny gradients mean learning stalls.","La señal de entrenamiento que indica cómo ajustar cada peso para equivocarse menos. Gradientes minúsculos frenan el aprendizaje."]},
+  bleu:{re:{en:/BLEU/,es:/BLEU/},d:["A 0 to 100 score comparing a machine translation with human ones by counting matching word sequences. Not a percentage of correct sentences.","Un puntaje de 0 a 100 que compara una traducción automática con las humanas contando secuencias de palabras que coinciden. No es un porcentaje de oraciones correctas."]},
+  residual:{re:{en:/residual connection/i,es:/conexión residual/i},d:["A shortcut that adds a layer's input to its output, so information and gradients flow easily.","Un atajo que suma la entrada de una capa a su salida, para que la información y los gradientes fluyan fácil."]},
+  layernorm:{re:{en:/layer normalization/i,es:/normalización de capa/i},d:["Rescales each vector so its numbers have a steady average and spread, which keeps training stable.","Reescala cada vector para que sus números tengan promedio y dispersión estables, lo que mantiene estable el entrenamiento."]},
+  ensemble:{re:{en:/ensembles?/i,es:/ensambles?/i},d:["Several separately trained models whose answers are averaged. Usually better, but costly.","Varios modelos entrenados por separado cuyas respuestas se promedian. Suele ser mejor, pero costoso."]},
+  dropout:{re:{en:/dropout/i,es:/dropout/i},d:["Randomly switching off some units during training so the model cannot just memorize.","Apagar al azar algunas unidades durante el entrenamiento para que el modelo no solo memorice."]},
+  smoothing:{re:{en:/label smoothing/i,es:/label smoothing/i},d:["Training against slightly softened answers (not 100% sure), which makes the model less over-confident.","Entrenar con respuestas ligeramente suavizadas (no 100% seguras), lo que hace al modelo menos excesivamente seguro."]},
+  beam:{re:{en:/beam search/i,es:/beam search/i},d:["Keeping the best few partial translations at each step instead of just one.","Mantener las mejores traducciones parciales en cada paso en lugar de solo una."]},
+  ffn:{re:{en:/feed-forward/i,es:/feed-forward/i},d:["A small neural network applied to each position on its own.","Una red neuronal pequeña aplicada a cada posición por separado."]},
+  encoder:{re:{en:/\bencoder\b/i,es:/codificador/i},d:["The half of the model that reads the input sentence and builds a rich representation of it.","La mitad del modelo que lee la oración de entrada y construye una representación rica de ella."]}
+};
+function glossify(){
+  $$(".gl").forEach(function(s){s.replaceWith(document.createTextNode(s.textContent))});
+  document.body.normalize();
+  var lang=LANG==="es"?"es":"en";
+  $$(".chap").forEach(function(ch){
+    var used={};
+    var w=document.createTreeWalker(ch,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      var p=n.parentNode;if(p.closest("button,h2,h3,h4,svg,#quiz,.formula,input,label,.chips,th,.recap,#tr-body,#sb-tbl,#sb-detail,.predict,.note,script,style"))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT}});
+    var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(function(n){
+      Object.keys(GL).forEach(function(k){
+        if(used[k])return;
+        var m=GL[k].re[lang].exec(n.nodeValue);if(!m)return;
+        used[k]=1;
+        var rest=n.splitText(m.index),after=rest.splitText(m[0].length),sp=document.createElement("span");
+        sp.className="gl";sp.tabIndex=0;sp.dataset.g=k;sp.setAttribute("role","button");sp.textContent=rest.nodeValue;
+        rest.parentNode.replaceChild(sp,rest);n=after;
+      });
+    });
+  });
+}
+(function(){
+  var tip=document.createElement("div");tip.id="gl-tip";tip.setAttribute("role","tooltip");tip.hidden=true;document.body.appendChild(tip);
+  var cur=null;
+  function show(el){
+    cur=el;var g=GL[el.dataset.g];tip.textContent=g.d[LANG==="es"?1:0];tip.hidden=false;
+    el.setAttribute("aria-describedby","gl-tip");
+    var r=el.getBoundingClientRect(),tw=tip.offsetWidth,x=Math.max(8,Math.min(window.innerWidth-tw-8,r.left)),y=r.bottom+8;
+    if(y+tip.offsetHeight>window.innerHeight-70)y=r.top-tip.offsetHeight-8;
+    tip.style.left=x+"px";tip.style.top=y+"px";
+  }
+  function hide(){tip.hidden=true;if(cur)cur.removeAttribute("aria-describedby");cur=null}
+  document.addEventListener("mouseover",function(e){var g=e.target.closest&&e.target.closest(".gl");if(g)show(g)});
+  document.addEventListener("mouseout",function(e){if(e.target.closest&&e.target.closest(".gl"))hide()});
+  document.addEventListener("focusin",function(e){var g=e.target.closest&&e.target.closest(".gl");if(g)show(g)});
+  document.addEventListener("focusout",hide);
+  document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest(".gl");if(g){if(cur===g&&!tip.hidden)hide();else show(g)}else hide()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")hide();if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("gl")){e.preventDefault();show(e.target)}});
+  onLang(glossify);
+})();
+
+/* ---------- quiz that teaches ---------- */
 (function(){
   var Q=[
-   ["What did the Transformer drop that earlier translation models relied on?","¿Qué eliminó el Transformer que los modelos de traducción anteriores usaban?",["Recurrence and convolutions","Word embeddings","The softmax","Training data"],["Recurrencia y convoluciones","Los embeddings de palabras","El softmax","Los datos de entrenamiento"],0,"It is built entirely from attention and feed-forward layers.","Está construido solo con atención y capas feed-forward."],
-   ["In attention, what does a query represent?","En la atención, ¿qué representa una query?",["What a word offers to be found","What I am looking for","The word's final output","The position of the word"],["Lo que una palabra ofrece para ser encontrada","Lo que estoy buscando","La salida final de la palabra","La posición de la palabra"],1,"Queries are compared with keys to get the weights used to blend the values.","Las queries se comparan con las keys para obtener los pesos con los que se mezclan los values."],
-   ["Why is the dot product divided by √d_k?","¿Por qué se divide el producto punto entre √d_k?",["To make training slower","To keep softmax from saturating when d_k is large","To remove positional information","To save memory"],["Para entrenar más lento","Para que softmax no se sature cuando d_k es grande","Para quitar la información de posición","Para ahorrar memoria"],1,"Large dot products push softmax toward one-hot with tiny gradients.","Los productos punto grandes empujan al softmax hacia un one-hot con gradientes minúsculos."],
-   ["What is the point of having several attention heads?","¿Para qué sirven varias cabezas de atención?",["They make the model smaller","Each can focus on a different kind of relationship","They replace the feed-forward layers","They store the vocabulary"],["Hacen el modelo más pequeño","Cada una puede enfocarse en un tipo distinto de relación","Reemplazan las capas feed-forward","Guardan el vocabulario"],1,"Heads attend to different positions and subspaces at the same time.","Las cabezas atienden a distintas posiciones y subespacios al mismo tiempo."],
-   ["How does the model know the order of the words?","¿Cómo sabe el modelo el orden de las palabras?",["Attention is naturally ordered","Positional encodings are added to the embeddings","It reads right to left","It sorts the words first"],["La atención ya está ordenada de forma natural","Se suman codificaciones posicionales a los embeddings","Lee de derecha a izquierda","Ordena las palabras primero"],1,"Sine and cosine waves of different frequencies give each position a unique pattern.","Ondas seno y coseno de distintas frecuencias dan a cada posición un patrón único."],
-   ["What does the mask in the decoder's self-attention do?","¿Qué hace la máscara en la autoatención del decodificador?",["Hides the source sentence","Blocks attention to future positions","Removes rare words","Speeds up softmax"],["Oculta la oración de origen","Bloquea la atención a posiciones futuras","Elimina palabras raras","Acelera el softmax"],1,"Scores for future words are set to −∞, so they get 0% attention.","Los puntajes de las palabras futuras se ponen en −∞, así que reciben 0% de atención."],
-   ["How many sequential operations does self-attention need per layer, compared with an RNN's O(n)?","¿Cuántas operaciones secuenciales necesita la autoatención por capa, frente a O(n) de una RNN?",["O(n²)","O(log n)","O(1)","O(d)"],["O(n²)","O(log n)","O(1)","O(d)"],2,"All positions are processed in parallel, so it is constant.","Todas las posiciones se procesan en paralelo, así que es constante."],
-   ["In the base Transformer, how many heads and what d_model?","En el Transformer base, ¿cuántas cabezas y qué d_model?",["4 heads, 256","8 heads, 512","16 heads, 1024","12 heads, 768"],["4 cabezas, 256","8 cabezas, 512","16 cabezas, 1024","12 cabezas, 768"],1,"8 heads of size 64 give 512. The big model used 16 heads and 1024.","8 cabezas de tamaño 64 dan 512. El modelo grande usó 16 cabezas y 1024."]
+   ["What did the Transformer drop that earlier translation models relied on?","¿Qué eliminó el Transformer que los modelos de traducción anteriores usaban?",["Recurrence and convolutions","Word embeddings","The softmax","Training data"],["Recurrencia y convoluciones","Los embeddings de palabras","El softmax","Los datos de entrenamiento"],0,"It is built entirely from attention and feed-forward layers.","Está construido solo con atención y capas feed-forward.",1],
+   ["In attention, what does a query represent?","En la atención, ¿qué representa una query?",["What a word offers to be found","What I am looking for","The word's final output","The position of the word"],["Lo que una palabra ofrece para ser encontrada","Lo que estoy buscando","La salida final de la palabra","La posición de la palabra"],1,"Queries are compared with keys to get the weights used to blend the values.","Las queries se comparan con las keys para obtener los pesos con los que se mezclan los values.",2],
+   ["Why is the dot product divided by √d_k?","¿Por qué se divide el producto punto entre √d_k?",["To make training slower","To keep softmax from saturating when d_k is large","To remove positional information","To save memory"],["Para entrenar más lento","Para que softmax no se sature cuando d_k es grande","Para quitar la información de posición","Para ahorrar memoria"],1,"Large dot products push softmax toward one-hot with tiny gradients.","Los productos punto grandes empujan al softmax hacia un one-hot con gradientes minúsculos.",3],
+   ["What is the point of having several attention heads?","¿Para qué sirven varias cabezas de atención?",["They make the model smaller","Each can focus on a different kind of relationship","They replace the feed-forward layers","They store the vocabulary"],["Hacen el modelo más pequeño","Cada una puede enfocarse en un tipo distinto de relación","Reemplazan las capas feed-forward","Guardan el vocabulario"],1,"Heads attend to different positions and subspaces at the same time.","Las cabezas atienden a distintas posiciones y subespacios al mismo tiempo.",4],
+   ["How does the model know the order of the words?","¿Cómo sabe el modelo el orden de las palabras?",["Attention is naturally ordered","Positional encodings are added to the embeddings","It reads right to left","It sorts the words first"],["La atención ya está ordenada de forma natural","Se suman codificaciones posicionales a los embeddings","Lee de derecha a izquierda","Ordena las palabras primero"],1,"Sine and cosine waves of different frequencies give each position a unique pattern.","Ondas seno y coseno de distintas frecuencias dan a cada posición un patrón único.",5],
+   ["What does the mask in the decoder's self-attention do?","¿Qué hace la máscara en la autoatención del decodificador?",["Hides the source sentence","Blocks attention to future positions","Removes rare words","Speeds up softmax"],["Oculta la oración de origen","Bloquea la atención a posiciones futuras","Elimina palabras raras","Acelera el softmax"],1,"Scores for future words are set to −∞, so they get 0% attention.","Los puntajes de las palabras futuras se ponen en −∞, así que reciben 0% de atención.",7],
+   ["How many sequential operations does self-attention need per layer, compared with an RNN's O(n)?","¿Cuántas operaciones secuenciales necesita la autoatención por capa, frente a O(n) de una RNN?",["O(n²)","O(log n)","O(1)","O(d)"],["O(n²)","O(log n)","O(1)","O(d)"],2,"All positions are processed in parallel, so it is constant.","Todas las posiciones se procesan en paralelo, así que es constante.",8],
+   ["In the base Transformer, how many heads and what d_model?","En el Transformer base, ¿cuántas cabezas y qué d_model?",["4 heads, 256","8 heads, 512","16 heads, 1024","12 heads, 768"],["4 cabezas, 256","8 cabezas, 512","16 cabezas, 1024","12 cabezas, 768"],1,"8 heads of size 64 give 512. The big model used 16 heads and 1024.","8 cabezas de tamaño 64 dan 512. El modelo grande usó 16 cabezas y 1024.",4]
   ];
-  var i=0,score=0,picked=null,done=false,box=$("#quiz"),owlEl=$("#q-owl");
-  function conf(){var cols=["#D55E00","#0072B2","#B8860B","#009E73"];for(var k=0;k<70;k++){var c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[k%4];c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(function(el){return function(){el.remove()}}(c),2800)}}
+  var CT={1:["The problem","El problema"],2:["Query, key, value","Query, key, value"],3:["Scaled dot-product","Producto punto escalado"],4:["Multi-head attention","Atención multicabeza"],5:["Positional encoding","Codificación posicional"],7:["Masking","La máscara"],8:["Why self-attention","Por qué autoatención"]};
+  var order=Q.map(function(_,i){return i}),pos=0,score=0,picked=null,done=false,missed=[],box=$("#quiz"),dadEl=$("#q-owl");
+  function conf(){var cols=["#0072B2","#D55E00","#F0E442","#009E73"];for(var k=0;k<70;k++){var c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[k%4];c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(function(el){return function(){el.remove()}}(c),2800)}}
+  function link(ch){return '<a href="#c'+ch+'">'+T("Chapter ","Capítulo ")+ch+": "+T(CT[ch][0],CT[ch][1])+'</a>'}
   function draw(){
-    if(i>=Q.length){
-      var great=score>=Q.length-1;
-      box.innerHTML='<div class="qn">'+T("FINAL SCORE","PUNTAJE FINAL")+'</div><div id="score">'+score+' / '+Q.length+'</div><p style="text-align:center;font-size:19px;margin:10px 0">'+(great?T("Professor Softmax is impressed. You could explain the Transformer to a friend.","El Profesor Softmax está impresionado. Podrías explicarle el Transformer a un amigo."):score>=4?T("Solid start. Revisit Chapters 3 to 5 and try again.","Buen comienzo. Repasa los capítulos 3 a 5 e inténtalo de nuevo."):T("Nice try. Replay the labs, then retake the quiz.","Buen intento. Vuelve a jugar con los laboratorios y repite el quiz."))+'</p><div style="text-align:center"><button class="btn mg" id="again">'+T("PLAY AGAIN","JUGAR DE NUEVO")+'</button></div>';
-      setChar(owlEl,great?"proud":"calm");
-      if(great&&!done){done=true;conf()}
-      $("#again").addEventListener("click",function(){i=0;score=0;picked=null;done=false;draw()});
+    if(pos>=order.length){
+      var total=order.length,great=missed.length===0;
+      var best=+lsget("best")||0;if(order.length===Q.length&&score>best){best=score;store("best",best)}
+      var h='<div class="qn">'+T("FINAL SCORE","PUNTAJE FINAL")+'</div><div id="score">'+score+' / '+total+'</div><p style="text-align:center;margin:6px 0;font-size:15px">'+T("Best on this device: ","Mejor en este dispositivo: ")+best+' / '+Q.length+'</p>';
+      if(great)h+='<p style="text-align:center;font-size:19px;margin:10px 0">'+T("Professor Softmax is impressed. You could explain the Transformer to a friend.","El Profesor Softmax está impresionado. Podrías explicarle el Transformer a un amigo.")+'</p>';
+      else{
+        var chs=[];missed.forEach(function(i){var c=Q[i][7];if(chs.indexOf(c)<0)chs.push(c)});
+        h+='<div class="note"><b>'+T("Worth revisiting:","Conviene repasar:")+'</b><ul style="margin:6px 0 0;padding-left:20px">'+chs.map(function(c){return"<li>"+link(c)+"</li>"}).join("")+'</ul></div>';
+      }
+      h+='<div style="text-align:center;margin-top:12px">'+(great?"":'<button class="btn" id="retry">'+T("RETRY MISSED ONLY","REPETIR SOLO LAS FALLADAS")+'</button> ')+'<button class="btn mg" id="again">'+T("PLAY AGAIN","JUGAR DE NUEVO")+'</button></div>';
+      box.innerHTML=h;setChar(dadEl,great?"proud":"calm");
+      if(great&&!done&&total===Q.length){done=true;conf()}
+      $("#again").addEventListener("click",function(){order=Q.map(function(_,i){return i});pos=0;score=0;picked=null;done=false;missed=[];draw()});
+      var rb=$("#retry");if(rb)rb.addEventListener("click",function(){order=missed.slice();pos=0;score=0;picked=null;missed=[];draw()});
       return;
     }
-    var q=Q[i],es=LANG==="es",h='<div class="qn">'+T("QUESTION ","PREGUNTA ")+(i+1)+" / "+Q.length+'</div><div class="qq">'+q[es?1:0]+'</div><div class="opts">';
+    var qi=order[pos],q=Q[qi],es=LANG==="es",h='<div class="qn">'+T("QUESTION ","PREGUNTA ")+(pos+1)+" / "+order.length+'</div><div class="qq">'+q[es?1:0]+'</div><div class="opts">';
     q[es?3:2].forEach(function(o,k){h+='<button type="button" class="opt" data-k="'+k+'">'+o+'</button>'});
     h+='</div><div id="fb" aria-live="polite" class="note" style="display:none"></div><div style="margin-top:10px"><button type="button" class="btn sm mg" id="nx" style="display:none"></button></div>';
     box.innerHTML=h;
@@ -1012,19 +1323,19 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){set
     if(picked!==null)pick(picked,true);
   }
   function pick(k,again){
-    var q=Q[i],ok=k===q[4],es=LANG==="es";
-    if(!again){picked=k;if(ok)score++}
+    var qi=order[pos],q=Q[qi],ok=k===q[4],es=LANG==="es";
+    if(!again){picked=k;if(ok)score++;else missed.push(qi)}
     $$(".opt",box).forEach(function(b){b.disabled=true;var kk=+b.dataset.k;if(kk===q[4])b.classList.add("right");else if(kk===k)b.classList.add("wrong")});
-    setChar(owlEl,ok?"proud":"alarm");
+    setChar(dadEl,ok?"proud":"alarm");
     var fb=$("#fb");fb.style.display="block";fb.innerHTML="<b>"+(ok?T("KA-POW! Correct.","¡KA-POW! Correcto."):T("Not quite.","No exactamente."))+"</b> ";fb.appendChild(document.createTextNode(q[es?6:5]));
-    var nx=$("#nx");nx.style.display="inline-block";nx.textContent=i===Q.length-1?T("SEE SCORE ▶","VER RESULTADO ▶"):T("NEXT ▶","SIGUIENTE ▶");
-    nx.addEventListener("click",function(){i++;picked=null;setChar(owlEl,"calm");draw()});
+    if(!ok)fb.insertAdjacentHTML("beforeend"," "+T("Review: ","Repasa: ")+link(q[7])+".");
+    var nx=$("#nx");nx.style.display="inline-block";nx.textContent=pos===order.length-1?T("SEE SCORE ▶","VER RESULTADO ▶"):T("NEXT ▶","SIGUIENTE ▶");
+    nx.addEventListener("click",function(){pos++;picked=null;setChar(dadEl,"calm");draw()});
   }
   draw();onLang(draw);
 })();
-
 /* ---------- start ---------- */
-applyStatic();
+applyStatic();glossify();
 
 })();
 </script>
@@ -1056,6 +1367,7 @@ function show(i,instant){
   if(!instant&&!reduce.matches&&old)nw.classList.add(fwd?"in-fwd":"in-back");
   Array.prototype.forEach.call(nw.querySelectorAll(".panel"),function(p){p.classList.remove("in");void p.offsetWidth;p.classList.add("in")});
   cur=i;
+  document.dispatchEvent(new CustomEvent("slidechange",{detail:ids[i]}));
   prog.style.width=(slides.length>1?i/(slides.length-1)*100:100)+"%";
   count.textContent=(i+1)+" / "+slides.length;
   prev.disabled=i===0;next.disabled=i===slides.length-1;

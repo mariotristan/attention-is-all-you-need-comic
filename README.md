@@ -5,7 +5,7 @@ An interactive, dark comic-style single-page site that explains the 2017 paper [
 Live: https://mariotristan.github.io/attention-is-all-you-need-comic/
 
 ## What is inside
-Twelve short chapters, each with something to play with:
+Thirteen short chapters, each with something to play with:
 
 1. The problem with reading one word at a time (RNN chain vs all-at-once)
 2. Query, key, value (tap words to see who attends to whom)
@@ -16,9 +16,12 @@ Twelve short chapters, each with something to play with:
 7. Masking in the decoder
 8. Why self-attention (cost race: n²·d vs n·d²)
 9. Training and results (base vs big, BLEU, learning-rate warmup)
-10. What happened next
-11. A quiz
-12. Where to learn more
+10. Build your own attention (type a sentence, get real weights)
+11. What happened next
+12. A quiz that points you back to chapters you missed
+13. Where to learn more
+
+Learning aids: predict-first prompts before key labs, a running "formula so far" strip, myth-vs-fact panels, a traced worked example, glossary tooltips, a Quick Read mode, saved progress (this device only), and a printable one-page [cheat sheet](notes.html).
 
 Numbers (model sizes, BLEU scores, hyperparameters) follow the paper. The attention maps in chapters 2 and 4 are hand-made for teaching, not taken from a trained model.
 
