@@ -130,6 +130,7 @@ h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;
 .say.r{flex-direction:row-reverse}
 .say .char{flex:0 0 96px;width:96px;animation:bob 3.2s ease-in-out infinite}
 .say.r .char{animation-delay:-1.4s}
+.say.r .char[data-who="dad"] svg{transform:scaleX(-1)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .bubble{position:relative;flex:1;min-width:0;background:#FFFFFF;color:#111111;border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700}
 .bubble::before{content:"";position:absolute;bottom:14px;left:-13px;width:20px;height:20px;background:#FFFFFF;border-left:3px solid var(--line);border-bottom:3px solid var(--line);transform:rotate(45deg) skew(12deg,12deg)}
@@ -636,6 +637,9 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 
 <!-- ============ CHAPTER 12 ============ -->
 <style>
+.learn-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:20px;align-items:center;margin-bottom:20px}
+.learn-header p.intro{max-width:60ch;margin:6px 0 0;font-size:19px}
+.learn-header img{display:block;width:100%;height:auto}
 .learn{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .learn h3{margin:0 0 10px;font:400 26px var(--display);letter-spacing:1px;color:var(--magenta)}
 .learn ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -645,10 +649,14 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .learn a b::after{content:" \2197"}
 .learn a span{display:block;font-size:15px;opacity:.9}
 @media(max-width:820px){.learn{grid-template-columns:1fr}}
+@media(max-width:600px){.learn-header{grid-template-columns:1fr;gap:8px}.learn-header img{max-width:320px;margin:auto}}
 </style>
 <section class="chap" id="c13"><div class="wrap">
-  <div class="ribbon"><span class="no" data-es="CAP 13">CH 13</span><h2 data-es="¿Quieres aprender más?">Want to learn more?</h2></div>
-  <p class="intro" data-es="Terminaste el cómic. Aquí tienes por dónde seguir. Los enlaces se abren en una pestaña nueva.">You finished the comic. Here is where to go next. Links open in a new tab.</p>
+  <div class="learn-header">
+    <div><div class="ribbon"><span class="no" data-es="CAP 13">CH 13</span><h2 data-es="¿Quieres aprender más?">Want to learn more?</h2></div>
+    <p class="intro" data-es="Terminaste el cómic. Aquí tienes por dónde seguir. Los enlaces se abren en una pestaña nueva.">You finished the comic. Here is where to go next. Links open in a new tab.</p></div>
+    <img src="assets/characters-with-ai-agents.png" width="1536" height="1024" alt="Leo and his dad work together on laptops with two AI assistants." data-es-alt="Leo y su papá trabajan juntos en computadoras portátiles con dos asistentes de IA.">
+  </div>
   <div class="learn">
     <article class="panel"><h3 data-es="EL ARTÍCULO">THE PAPER</h3><ul>
       <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer"><b>Attention Is All You Need</b><span data-es="Vaswani et al., 2017. El artículo original en arXiv (1706.03762). Corto y legible.">Vaswani et al., 2017. The original paper on arXiv (1706.03762). Short and readable.</span></a></li>
@@ -791,8 +799,11 @@ $$(".char").forEach(function(el){setChar(el,el.dataset.mood)});
 /* ---------- static translation ---------- */
 var tr=[];
 $$("[data-es]").forEach(function(e){tr.push({e:e,en:e.innerHTML,es:e.getAttribute("data-es")})});
+var altTr=[];
+$$("[data-es-alt]").forEach(function(e){altTr.push({e:e,en:e.alt,es:e.getAttribute("data-es-alt")})});
 function applyStatic(){
   tr.forEach(function(t){t.e.innerHTML=LANG==="es"?t.es:t.en});
+  altTr.forEach(function(t){t.e.alt=LANG==="es"?t.es:t.en});
   document.documentElement.lang=LANG;
   document.title=T("Attention Is All You Need: the comic","Attention Is All You Need: el cómic");
   $$(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===LANG)});
